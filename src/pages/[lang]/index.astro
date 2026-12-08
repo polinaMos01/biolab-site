@@ -1,0 +1,179 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Carousel from '../../components/Carousel.astro';
+import CategoryTile from '../../components/CategoryTile.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Clients from '../../components/Clients.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import WhereToBuy from '../../components/WhereToBuy.astro';
+import Waves from '../../assets/icons/hero-waves.svg';
+import Arrow from '../../assets/icons/arrow-small-grey.svg';
+import heroCell from '../../assets/img/hero-cell.png';
+import heroVirus from '../../assets/img/hero-virus.png';
+import quizMicroscope from '../../assets/img/quiz-microscope.png';
+import quizBacteria from '../../assets/img/quiz-bacteria.png';
+import IconBio from '../../assets/icons/app-bio.svg';
+import IconMed from '../../assets/icons/app-med.svg';
+import IconMicro from '../../assets/icons/app-micro.svg';
+import IconEdu from '../../assets/icons/app-edu.svg';
+import IconKids from '../../assets/icons/app-kids.svg';
+import IconChem from '../../assets/icons/app-chem.svg';
+import IconPharma from '../../assets/icons/app-pharma.svg';
+import IconEco from '../../assets/icons/app-eco.svg';
+import { langStaticPaths, url, useTranslations, type Lang } from '../../i18n';
+import { products, featuredProducts, categoryOrder } from '../../data/products';
+import { newsImages, type NewsSlug } from '../../data/news';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+const showcase = [...featuredProducts(), ...products.filter((p) => !p.featured)].slice(0, 8);
+const appIcons = { biology: IconBio, medicine: IconMed, microbiology: IconMicro, education: IconEdu, kids: IconKids, chemistry: IconChem, pharma: IconPharma, ecology: IconEco } as const;
+// Order matches Figma: row 1 bio/med/micro/edu, row 2 kids/chem/pharma/eco
+const btnBlue = 'flex h-11 items-center justify-center rounded-pill bg-brand-blue px-6 text-base text-white transition hover:brightness-110';
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Biolab',
+  url: new URL(url(lang), Astro.site).href,
+  email: 'hello@biolab-microscopes.com',
+};
+---
+
+<BaseLayout lang={lang} title={t.meta.homeTitle} rawTitle>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <!-- Hero -->
+  <section class="container-site relative" aria-labelledby="hero-title">
+    <div class="relative h-[338px] lg:h-[732px]">
+      <Waves aria-hidden="true" class="pointer-events-none absolute left-[-164px] top-[139px] h-[159px] w-[312px] lg:left-[-359px] lg:top-[236px] lg:h-[454px] lg:w-[890px]" preserveAspectRatio="none" />
+      <Image src={heroCell} alt="" widths={[220, 540]} sizes="(min-width: 1024px) 268px, 101px" loading="eager" fetchpriority="high" class="absolute left-[58px] top-[91px] w-[101px] lg:left-[234px] lg:top-[154px] lg:w-[268px]" />
+      <Image src={heroVirus} alt="" widths={[200, 500]} sizes="(min-width: 1024px) 242px, 91px" loading="eager" class="absolute left-[12px] top-[231px] w-[91px] lg:left-[-152px] lg:top-[487px] lg:w-[242px]" />
+      <h1 id="hero-title" class="font-display uppercase leading-none">
+        <span class="text-hero-gradient absolute left-[-1px] top-[16px] block whitespace-nowrap text-[48px] lg:left-[102px] lg:top-[22px] lg:text-[96px] lg:leading-normal">{t.home.heroTitle1}</span>
+        <span class="absolute right-0 top-[74px] block whitespace-nowrap text-[48px] text-ink lg:left-[590px] lg:right-auto lg:top-[138px] lg:text-[96px] lg:leading-normal">{t.home.heroTitle2}</span>
+      </h1>
+      <p class="absolute left-[159px] top-[139px] w-[211px] text-base leading-snug text-ink lg:left-[590px] lg:top-[265px] lg:w-[566px] lg:text-2xl lg:leading-normal">{t.home.heroText}</p>
+    </div>
+    <div class="lg:absolute lg:left-[606px] lg:top-[403px] lg:w-[566px]">
+      <div class="grid grid-cols-2 gap-[19px] lg:flex lg:gap-5">
+        <a href={url(lang, 'catalog')} class:list={[btnBlue, 'lg:w-[177px] lg:px-0']}>{t.home.heroCatalog}</a>
+        <button type="button" data-open="quiz-modal" class="flex h-11 items-center justify-center rounded-pill border border-brand-blue text-base text-ink transition hover:bg-brand-blue/5 lg:w-[177px]">{t.home.heroPick}</button>
+      </div>
+      <ul class="mt-[47px] grid grid-cols-2 gap-x-[19px] gap-y-[38px] lg:mt-10 lg:grid-cols-[275px_260px] lg:gap-y-[59px]">
+        {t.home.features.map((f) => (
+          <li>
+            <h2 class="font-display text-base uppercase leading-tight text-ink lg:text-xl lg:leading-normal lg:whitespace-nowrap">{f.title}</h2>
+            <p class="mt-1.5 text-sm font-light leading-snug text-ink lg:mt-[19px] lg:text-base lg:font-normal lg:leading-[1.25]">{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Our products -->
+  <section class="container-site mt-[90px] lg:mt-[84px]" aria-labelledby="products-title">
+    <div class="flex items-start justify-between gap-6">
+      <div>
+        <h2 id="products-title" class="h-section">{t.home.productsTitle}</h2>
+        <p class="mt-9 max-w-[588px] text-base leading-snug text-ink md:mt-[25px] md:text-xl md:leading-normal">{t.home.productsText}</p>
+      </div>
+      <a href={url(lang, 'catalog')} class:list={[btnBlue, 'hidden w-[177px] shrink-0 px-0 md:flex']}>{t.home.heroCatalog}</a>
+    </div>
+    <Carousel lang={lang} label={t.home.productsTitle} class="mt-9 md:mt-[61px]" arrowTop="223px">
+      {showcase.map((p, i) => (
+        <div class="w-[calc(50%-5px)] shrink-0 snap-start md:w-[calc((100%-40px)/3)] lg:w-[calc((100%-60px)/4)]">
+          <ProductCard lang={lang} product={p} eager={i < 2} />
+        </div>
+      ))}
+    </Carousel>
+    <a href={url(lang, 'catalog')} class:list={[btnBlue, 'mt-[39px] w-full md:hidden']}>{t.home.heroCatalog}</a>
+  </section>
+
+  <!-- Quiz banner -->
+  <section class="container-site mt-[90px] lg:mt-[194px]" aria-labelledby="quiz-title">
+    <div class="relative flex flex-col rounded-card bg-surface px-[13px] pt-[37px] lg:h-[425px] lg:px-[44px] lg:pt-[61px]">
+      <div class="relative z-10 flex max-w-[673px] flex-col gap-10 lg:gap-[68px]">
+        <div class="flex flex-col gap-[20px]">
+          <h2 id="quiz-title" class="font-display text-[28px] uppercase leading-[1.05] text-ink lg:text-4xl lg:leading-normal">
+            {t.home.quizTitle}<span class="whitespace-nowrap font-bold text-accent-green underline decoration-1 underline-offset-[6px]">{t.home.quizAccent}</span>
+          </h2>
+          <p class="max-w-[488px] text-base leading-snug text-ink lg:text-xl lg:leading-normal">{t.home.quizText}</p>
+        </div>
+        <button type="button" data-open="quiz-modal" class:list={[btnBlue, 'w-full lg:w-[245px]']}>{t.home.quizStart}</button>
+      </div>
+      <div class="relative -mx-[13px] mt-6 h-[300px] lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:mt-0 lg:h-auto lg:w-[558px]" aria-hidden="true">
+        <Image src={quizBacteria} alt="" widths={[300, 750]} sizes="(min-width: 1024px) 373px, 170px" class="absolute left-[95px] top-0 w-[170px] lg:left-[52px] lg:top-[68px] lg:w-[373px]" />
+        <div class="absolute left-[18px] top-[10px] h-[290px] w-[305px] overflow-hidden rounded-[48px] lg:left-0 lg:top-[-83px] lg:h-[505px] lg:w-[530px] lg:rounded-[84px]">
+          <Image src={quizMicroscope} alt="" widths={[400, 700, 1200]} sizes="(min-width: 1024px) 602px, 346px" class="absolute left-[-9.06%] top-[-8.91%] h-[119.21%] w-[113.58%] max-w-none object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Choose your Biolab -->
+  <section class="container-site mt-[90px] lg:mt-[150px]" aria-labelledby="choose-title">
+    <div class="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-x-[21px] md:gap-y-[18px]">
+      <div class="col-span-2 mb-6 md:mb-0 md:pt-[-31px]">
+        <h2 id="choose-title" class="h-section -mt-0 lg:-mt-[16px]">{t.home.chooseTitle}</h2>
+        <p class="mt-9 max-w-[588px] text-base leading-snug text-ink md:mt-[17px] md:text-xl md:leading-normal">{t.home.chooseText}</p>
+        <a href={url(lang, 'catalog')} class:list={[btnBlue, 'mt-6 hidden w-[177px] px-0 md:flex md:mt-[23px]']}>{t.home.heroCatalog}</a>
+      </div>
+      {categoryOrder.map((id) => <CategoryTile lang={lang} id={id} />)}
+    </div>
+    <a href={url(lang, 'catalog')} class:list={[btnBlue, 'mt-[39px] w-full md:hidden']}>{t.home.heroCatalog}</a>
+  </section>
+
+  <!-- Applications -->
+  <section class="container-site mt-[110px] lg:mt-[163px]" aria-labelledby="apps-title">
+    <h2 id="apps-title" class="h-section">{t.home.applicationsTitle}</h2>
+    <p class="mt-9 max-w-[588px] text-base leading-snug text-ink md:mt-[17px] md:text-xl md:leading-normal">{t.home.applicationsText}</p>
+    <ul class="mt-[42px] grid grid-cols-1 gap-[34px] sm:grid-cols-2 lg:mt-[114px] lg:grid-cols-4 lg:gap-x-5 lg:gap-y-[51px]">
+      {t.applications.map((a) => {
+        const Icon = appIcons[a.id as keyof typeof appIcons];
+        return (
+          <li class="flex items-start gap-[13px]">
+            <Icon width={49} height={49} aria-hidden="true" class="size-[49px] shrink-0" />
+            <div class="flex flex-1 flex-col gap-[18px] max-lg:flex-row max-lg:flex-wrap max-lg:justify-between max-lg:gap-y-[18px]">
+              <h3 class="font-display text-base font-bold text-black">{a.title}</h3>
+              <p class="font-body text-base font-light text-black max-lg:order-3 max-lg:w-full">{a.text}</p>
+              <a href={`${url(lang, 'catalog')}?application=${a.id}`} aria-label={`${t.nav.catalog}: ${a.title}`} class="grid size-[21px] place-items-center hover:opacity-70">
+                <Arrow width={14} height={16} aria-hidden="true" class="rotate-45" />
+              </a>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <!-- Testimonials -->
+  <Testimonials lang={lang} class="mt-[100px] lg:mt-[214px]" />
+
+  <!-- Clients -->
+  <Clients lang={lang} class="mt-[110px] lg:mt-[196px]" />
+
+  <!-- News -->
+  <section class="container-site mt-[110px] lg:mt-[216px]" aria-labelledby="news-title">
+    <div class="flex items-center justify-between">
+      <h2 id="news-title" class="h-section">{t.home.newsTitle}</h2>
+      <a href={url(lang, 'news')} class:list={[btnBlue, 'hidden w-[177px] px-0 md:flex']}>{t.home.newsAll}</a>
+    </div>
+    <Carousel lang={lang} label={t.home.newsTitle} class="mt-9 md:mt-[86px]" arrowTop="91px" trackClass="gap-5">
+      {t.news.map((n) => (
+        <NewsCard lang={lang} item={n} image={newsImages[n.slug as NewsSlug]} class="w-full shrink-0 snap-start md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-60px)/4)]" />
+      ))}
+    </Carousel>
+    <a href={url(lang, 'news')} class:list={[btnBlue, 'mt-[39px] w-full md:hidden']}>{t.home.newsAll}</a>
+  </section>
+
+  <!-- Contact -->
+  <ContactSection lang={lang} class="mt-[90px] lg:mt-[191px]" />
+
+  <!-- Where to buy -->
+  <WhereToBuy lang={lang} class="mt-[90px] lg:mt-[135px]" />
+</BaseLayout>

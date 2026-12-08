@@ -1,0 +1,140 @@
+---
+import Logo from '../assets/icons/logo.svg';
+import SearchIcon from '../assets/icons/search.svg';
+import SearchLg from '../assets/icons/search-lg.svg';
+import CartIcon from '../assets/icons/cart.svg';
+import CartMob from '../assets/icons/cart-mob.svg';
+import ProfileIcon from '../assets/icons/profile.svg';
+import PhoneIcon from '../assets/icons/phone.svg';
+import MailIcon from '../assets/icons/mail.svg';
+import MenuIcon from '../assets/icons/menu.svg';
+import LangSwitch from './LangSwitch.astro';
+import { url, fmt, useTranslations, type Lang } from '../i18n';
+import { clientIndex } from '../data/products';
+import { site } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const topLinks = [
+  { href: url(lang, 'about'), label: t.nav.about },
+  { href: url(lang, 'where-to-buy'), label: t.nav.where },
+  { href: url(lang, 'dealers'), label: t.nav.dealers },
+  { href: url(lang, 'contacts'), label: t.nav.contacts },
+];
+const mobileLinks = [
+  { href: url(lang, 'about'), label: t.nav.about },
+  { href: url(lang, 'catalog'), label: t.nav.catalog },
+  { href: url(lang, 'where-to-buy'), label: t.nav.where },
+  { href: url(lang, 'dealers'), label: t.nav.dealers },
+  { href: url(lang, 'contacts'), label: t.nav.contacts },
+];
+const current = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (href: string) => current === href.replace(/\/$/, '');
+const searchData = JSON.stringify({
+  items: clientIndex(lang),
+  base: url(lang, 'product'),
+  catalog: url(lang, 'catalog'),
+  noResults: t.header.searchNoResults,
+  seeAll: t.header.searchSeeAll,
+});
+---
+
+<header class="relative z-40 bg-white">
+  <!-- Desktop -->
+  <div class="container-site hidden lg:flex flex-col gap-3 pt-[17px]">
+    <div class="flex items-start justify-between text-base">
+      <nav aria-label={t.nav.mainNav}>
+        <ul class="flex items-center gap-[50px] text-ink">
+          {topLinks.map((l) => (
+            <li>
+              <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined} class="hover:text-brand-blue transition-colors aria-[current=page]:text-brand-blue">{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="flex items-center gap-[39px] font-display font-bold leading-[1.2] text-ink-muted">
+        <LangSwitch lang={lang} />
+        <a href={`mailto:${site.email}`} class="hover:text-brand-blue transition-colors">{site.email}</a>
+        <a href={site.phoneHref} class="whitespace-nowrap hover:text-brand-blue transition-colors">{site.phone}</a>
+      </div>
+    </div>
+    <div class="flex items-center justify-between gap-4">
+      <a href={url(lang)} aria-label="Biolab — {t.nav.home}" class="shrink-0">
+        <Logo width={177} height={45} aria-hidden="true" />
+      </a>
+      <a href={url(lang, 'catalog')} class="flex h-[42px] w-32 shrink-0 items-center justify-center rounded-pill border border-brand-blue bg-brand-green text-white transition hover:brightness-105">{t.nav.catalog}</a>
+      <div class="relative w-full max-w-[433px]" data-search>
+        <form role="search" action={url(lang, 'catalog')} method="get" class="flex h-[42px] items-center justify-between rounded-pill border border-brand-blue pl-[19px] pr-[15px] focus-within:ring-2 focus-within:ring-brand-blue/30">
+          <label class="sr-only" for="search-desktop">{t.header.searchLabel}</label>
+          <input id="search-desktop" name="q" type="search" autocomplete="off" placeholder={t.header.searchPlaceholder} class="w-full bg-transparent text-base text-ink placeholder:text-placeholder outline-none [&::-webkit-search-cancel-button]:hidden" data-search-input aria-controls="search-results-desktop" aria-expanded="false" />
+          <button type="submit" class="grid size-7 shrink-0 place-items-center" aria-label={t.header.searchLabel}>
+            <SearchIcon width={20} height={20} aria-hidden="true" />
+          </button>
+        </form>
+        <div id="search-results-desktop" class="absolute inset-x-0 top-[calc(100%+6px)] hidden rounded-card bg-white p-2 shadow-xl ring-1 ring-black/5" data-search-results role="listbox"></div>
+      </div>
+      <div class="flex shrink-0 items-center gap-5">
+        <button type="button" class="text-base text-brand-blue underline underline-offset-2 hover:no-underline" data-open="callback-modal">{t.header.callback}</button>
+        <a href={url(lang, 'cart')} class="relative grid size-7 place-items-center" data-cart-link aria-label={fmt(t.header.cartLabel, { count: 0 })} data-label-template={t.header.cartLabel}>
+          <CartIcon width={20} height={20} aria-hidden="true" class="mt-[3px]" />
+          <span class="absolute -right-0.5 -top-0.5 hidden min-w-[11px] h-[11px] rounded-full bg-accent-green px-[2px] text-center text-[8px] leading-[11px] text-white" data-cart-count>0</span>
+        </a>
+        <button type="button" class="flex h-[42px] w-32 items-center justify-center gap-2.5 rounded-pill border border-brand-blue text-ink transition hover:bg-brand-blue/5" data-open="login-modal">
+          <ProfileIcon width={24} height={24} aria-hidden="true" />
+          {t.header.login}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile -->
+  <div class="flex h-[100px] items-center justify-between px-2.5 lg:hidden">
+    <a href={url(lang)} aria-label="Biolab — {t.nav.home}">
+      <Logo width={103} height={31} aria-hidden="true" />
+    </a>
+    <div class="flex items-center gap-[14px]">
+      <a href={site.phoneHref} class="grid size-6 place-items-center" aria-label={t.header.call}><PhoneIcon width={24} height={24} aria-hidden="true" /></a>
+      <a href={`mailto:${site.email}`} class="grid size-6 place-items-center" aria-label={t.header.email}><MailIcon width={20} height={16} aria-hidden="true" /></a>
+      <a href={url(lang, 'cart')} class="relative grid h-7 w-6 place-items-center" data-cart-link aria-label={fmt(t.header.cartLabel, { count: 0 })} data-label-template={t.header.cartLabel}>
+        <CartMob width={20} height={23} aria-hidden="true" class="mt-1" />
+        <span class="absolute -right-1.5 -top-0.5 hidden min-w-[11px] h-[13px] rounded-full bg-accent-green px-[2px] text-center text-[8px] leading-[13px] text-white" data-cart-count>0</span>
+      </a>
+      <button type="button" class="ml-[13px] grid size-8 place-items-center" aria-label={t.nav.openMenu} aria-controls="mobile-menu" aria-expanded="false" data-menu-toggle>
+        <MenuIcon width={24} height={24} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu (Figma: Mob general / menu) -->
+  <div id="mobile-menu" class="fixed inset-x-0 bottom-0 top-[100px] z-50 hidden overflow-y-auto bg-white px-2.5 pb-10 lg:hidden" data-mobile-menu>
+    <div class="relative mt-[15px]" data-search>
+      <form role="search" action={url(lang, 'catalog')} method="get" class="flex h-[54px] items-center gap-3 rounded-pill border border-brand-blue px-[19px] focus-within:ring-2 focus-within:ring-brand-blue/30">
+        <SearchLg width={24} height={24} aria-hidden="true" class="shrink-0" />
+        <label class="sr-only" for="search-mobile">{t.header.searchLabel}</label>
+        <input id="search-mobile" name="q" type="search" autocomplete="off" placeholder={t.header.searchPlaceholder} class="w-full bg-transparent text-base text-ink placeholder:text-placeholder outline-none [&::-webkit-search-cancel-button]:hidden" data-search-input aria-controls="search-results-mobile" aria-expanded="false" />
+      </form>
+      <div id="search-results-mobile" class="absolute inset-x-0 top-[calc(100%+6px)] z-10 hidden rounded-card bg-white p-2 shadow-xl ring-1 ring-black/5" data-search-results role="listbox"></div>
+    </div>
+    <nav aria-label={t.nav.mainNav} class="mt-14">
+      <ul class="flex flex-col items-center gap-7 text-center text-[22px] font-semibold text-ink">
+        {mobileLinks.map((l) => (
+          <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined} class="aria-[current=page]:text-brand-blue">{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="mt-[38px] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-display text-base font-bold leading-[1.2] text-ink-muted">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={site.phoneHref} class="whitespace-nowrap">{site.phone}</a>
+    </div>
+    <button type="button" class="mt-8 flex h-[54px] w-full items-center justify-center gap-2.5 rounded-pill border border-brand-blue text-ink" data-open="login-modal">
+      <ProfileIcon width={24} height={24} aria-hidden="true" />
+      {t.header.login}
+    </button>
+    <div class="mt-8 flex justify-center font-display font-bold text-ink-muted">
+      <LangSwitch lang={lang} />
+    </div>
+  </div>
+  <script type="application/json" id="search-data" set:html={searchData}></script>
+</header>

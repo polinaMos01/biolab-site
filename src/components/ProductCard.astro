@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import Arrow from '../assets/icons/arrow-small.svg';
+import CartIcon from '../assets/icons/cart.svg';
+import { formatPrice, url, useTranslations, type Lang } from '../i18n';
+import type { Product } from '../data/products';
+
+interface Props {
+  lang: Lang;
+  product: Product;
+  /** 'cart' = single "Add to cart" button (home), 'oneclick' = "Buy in 1 click" + cart icon (catalog) */
+  variant?: 'cart' | 'oneclick';
+  class?: string;
+  eager?: boolean;
+}
+const { lang, product: p, variant = 'cart', class: cls, eager = false } = Astro.props;
+const t = useTranslations(lang);
+const href = url(lang, `product/${p.slug}`);
+---
+
+<article class:list={['group flex flex-col rounded-card bg-surface p-1 pb-3 md:pb-1 h-full', cls]}>
+  <a href={href} class="flex h-[148px] items-center justify-center rounded-card bg-white px-3 py-2 md:h-[232px] md:px-[35px] md:py-[17px]" tabindex="-1" aria-hidden="true">
+    <Image src={p.image} alt="" widths={[200, 400]} sizes="(min-width: 768px) 196px, 140px" class="size-full max-h-[197px] max-w-[196px] object-contain transition-transform duration-300 group-hover:scale-[1.03]" loading={eager ? 'eager' : 'lazy'} />
+  </a>
+  <div class="mt-2.5 flex flex-1 flex-col gap-2.5 px-1 md:mt-4 md:gap-[15px] md:px-[3px]">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="font-display text-[12px] font-bold leading-tight underline underline-offset-2 md:text-base">
+        <a href={href} class="hover:text-brand-blue">{p.name}</a>
+      </h3>
+      <Arrow width={14} height={16} aria-hidden="true" class="size-3 shrink-0 rotate-45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:h-4 md:w-[14px]" />
+    </div>
+    <p class="text-[12px] font-light leading-snug md:text-base md:leading-normal">{p.short[lang]}</p>
+    <div class="mt-auto flex items-start gap-3 md:gap-[29px]">
+      <p class="whitespace-nowrap font-display text-base font-bold text-brand-blue md:text-2xl">{formatPrice(lang, p.price)}</p>
+      <div class="flex flex-col gap-[3px]">
+        <p class="text-[9px] font-light md:text-xs">{t.product.rrp}</p>
+        <p class="font-display text-[10px] text-brand-blue md:text-base">{formatPrice(lang, p.rrp)}</p>
+      </div>
+    </div>
+    {variant === 'cart' ? (
+      <button type="button" class="bg-brand-gradient flex h-8 w-full items-center justify-center rounded-pill text-[11px] text-white transition hover:brightness-110 md:h-11 md:w-[245px] md:self-center md:text-base" data-add-to-cart={p.slug} data-added-label={t.product.added}>
+        <span data-label>{t.product.addToCart}</span>
+      </button>
+    ) : (
+      <div class="flex gap-1.5 md:gap-2">
+        <button type="button" class="bg-brand-gradient flex h-8 flex-1 items-center justify-center rounded-pill px-2 text-[11px] text-white transition hover:brightness-110 md:h-11 md:text-base" data-buy-one-click={p.slug} data-name={p.name}>{t.product.buyOneClick}</button>
+        <button type="button" class="flex h-8 w-12 items-center justify-center rounded-pill bg-[#ececec] transition hover:bg-[#e2e2e2] md:h-11 md:w-[66px]" data-add-to-cart={p.slug} aria-label={`${t.product.addToCart}: ${p.name}`}>
+          <CartIcon width={20} height={20} aria-hidden="true" />
+        </button>
+      </div>
+    )}
+  </div>
+</article>

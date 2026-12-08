@@ -1,0 +1,74 @@
+---
+import LogoWhite from '../assets/icons/logo-white.svg';
+import Whatsapp from '../assets/icons/whatsapp.svg';
+import Telegram from '../assets/icons/telegram.svg';
+import { url, fmt, useTranslations, type Lang } from '../i18n';
+import { site, partnerSites } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+
+const cols = [
+  [
+    { href: url(lang, 'about'), label: t.nav.about },
+    { href: url(lang, 'catalog'), label: t.nav.catalog },
+    { href: url(lang, 'where-to-buy'), label: t.nav.where },
+  ],
+  [
+    { href: url(lang, 'dealers'), label: t.nav.dealers },
+    { href: url(lang, 'contacts'), label: t.nav.contacts },
+    { href: '/sitemap-index.xml', label: t.nav.sitemap },
+  ],
+  [
+    { href: `${url(lang, 'about')}#documents`, label: t.nav.documents },
+    { href: url(lang, 'privacy'), label: t.nav.privacy },
+    { href: url(lang, 'terms'), label: t.nav.terms },
+  ],
+];
+const link = 'underline-offset-4 hover:underline';
+---
+
+<footer class="bg-brand-gradient mt-[90px] rounded-t-[12px] text-white lg:mt-[120px] lg:rounded-none">
+  <div class="container-site grid grid-cols-2 gap-x-4 gap-y-9 pt-[48px] pb-10 lg:grid-cols-[197px_163px_172px_1fr_245px] lg:gap-y-0 lg:pt-[49px] lg:pb-[54px]">
+    <!-- Logo -->
+    <a href={url(lang)} aria-label={`Biolab — ${t.nav.home}`} class="col-span-2 self-start lg:col-span-1 lg:mt-[14px]">
+      <LogoWhite width={136} height={28} aria-hidden="true" class="h-[30px] w-auto lg:h-7" />
+    </a>
+
+    <!-- Link columns -->
+    {cols.map((c, i) => (
+      <nav aria-label={i === 2 ? t.nav.documents : undefined} class:list={['lg:mt-[22px]', i === 2 && 'col-span-2 lg:col-span-1']}>
+        <ul class="flex flex-col gap-[18px] font-display text-base">
+          {c.map((l) => <li><a href={l.href} class={link}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+    ))}
+
+    <!-- Contact block -->
+    <div class="col-span-2 flex flex-col gap-4 lg:col-span-1 lg:col-start-5 lg:row-start-1 lg:row-span-2 lg:items-end">
+      <button type="button" data-open="callback-modal" class="flex h-11 w-full items-center justify-center rounded-pill bg-white text-base text-[#151515] transition hover:bg-white/90">{t.footer.callback}</button>
+      <div class="order-last flex gap-5 lg:order-none lg:mt-1">
+        <a href={site.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp" class="hover:opacity-80"><Whatsapp width={24} height={24} aria-hidden="true" /></a>
+        <a href={site.telegram} target="_blank" rel="noopener" aria-label="Telegram" class="hover:opacity-80"><Telegram width={24} height={24} aria-hidden="true" /></a>
+      </div>
+      <div class="flex flex-col gap-2 font-display text-2xl font-bold leading-[1.2] lg:mt-1.5 lg:items-end">
+        <a href={site.phoneHref} class="whitespace-nowrap hover:underline">{site.phone}</a>
+        <a href={`mailto:${site.email}`} class="break-all hover:underline lg:break-normal lg:whitespace-nowrap lg:text-xl">{site.email}</a>
+      </div>
+    </div>
+
+    <!-- Bottom row -->
+    <p class="order-last col-span-2 font-body text-base lg:order-none lg:col-span-2 lg:col-start-2 lg:row-start-2 lg:mt-[44px]">
+      {fmt(t.footer.copyright, { year })}<br />{t.footer.rights}
+    </p>
+    <div class="col-span-2 lg:col-start-4 lg:col-end-6 lg:row-start-2 lg:mt-[44px] lg:max-w-[560px]">
+      <p class="font-body text-base">{t.footer.partners}</p>
+      <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2 font-display text-[13px] font-bold uppercase tracking-wide text-white/90">
+        {partnerSites.map((p) => <li class="flex items-center gap-1.5"><span aria-hidden="true" class="inline-block size-3 rounded-full border-2 border-white/90"></span>{p}</li>)}
+      </ul>
+    </div>
+  </div>
+  <p class="border-t border-white/20 py-3 text-center font-body text-xs text-white/80"><span class="container-site block">{t.demo}</span></p>
+</footer>

@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Arrow from '../assets/icons/arrow-small-black.svg';
+import { formatDate, url, useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  item: { slug: string; title: string; excerpt: string; date: string };
+  image: ImageMetadata;
+  class?: string;
+}
+const { lang, item, image, class: cls } = Astro.props;
+const t = useTranslations(lang);
+const href = url(lang, `news/${item.slug}`);
+---
+
+<article class:list={['group relative flex flex-col gap-5', cls]}>
+  <Image src={image} alt="" widths={[400, 560, 800]} sizes="(min-width: 1024px) 275px, (min-width: 768px) 45vw, 100vw" class="aspect-[370/182] w-full rounded-[29px] object-cover md:aspect-[275/182]" />
+  <div class="flex flex-col gap-[18px]">
+    <h3 class="font-display text-base font-bold text-black"><a href={href} class="after:absolute after:inset-0 hover:text-brand-blue">{item.title}</a></h3>
+    <p class="line-clamp-2 font-body text-base font-light text-black">{item.excerpt}</p>
+    <div class="flex items-center gap-[18px] font-body text-base font-light">
+      <time datetime={item.date} class="flex-1 text-date">{formatDate(lang, item.date)}</time>
+      <span class="text-black">{t.home.readMore}</span>
+      <Arrow width={14} height={16} aria-hidden="true" class="rotate-45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </div>
+  </div>
+</article>

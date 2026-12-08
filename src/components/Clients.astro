@@ -1,0 +1,44 @@
+---
+import { useTranslations, type Lang } from '../i18n';
+interface Props { lang: Lang; class?: string }
+const { lang, class: cls } = Astro.props;
+const t = useTranslations(lang);
+
+// Fictional client wordmarks — simple geometric marks + names (no real brands).
+const marks = [
+  { color: '#e4572e', shape: 'sun' },
+  { color: '#2a81b8', shape: 'ring' },
+  { color: '#1d3557', shape: 'diamond' },
+  { color: '#0f7b5f', shape: 'leaf' },
+  { color: '#c1121f', shape: 'circle' },
+  { color: '#6a4c93', shape: 'ring' },
+  { color: '#111111', shape: 'grid' },
+  { color: '#2a81b8', shape: 'diamond' },
+  { color: '#3f8f29', shape: 'leaf' },
+  { color: '#ff7a00', shape: 'circle' },
+  { color: '#0b5394', shape: 'sun' },
+  { color: '#222222', shape: 'grid' },
+];
+---
+
+<section class:list={['container-site', cls]} aria-labelledby="clients-title">
+  <h2 id="clients-title" class="h-section">{t.home.clientsTitle}</h2>
+  <ul class="mt-9 grid grid-cols-2 items-center gap-x-4 gap-y-8 md:mt-[82px] md:grid-cols-3 lg:grid-cols-6 lg:gap-y-[32px]">
+    {t.clients.map((name, i) => {
+      const m = marks[i % marks.length];
+      return (
+        <li class="flex h-[46px] items-center gap-2.5" style={`color:${m.color}`}>
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" class="shrink-0">
+            {m.shape === 'sun' && <g fill="currentColor"><circle cx="17" cy="17" r="8" />{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <rect x="16" y="1" width="2" height="7" rx="1" transform={`rotate(${a} 17 17)`} />)}</g>}
+            {m.shape === 'ring' && <g fill="none" stroke="currentColor" stroke-width="4"><circle cx="17" cy="17" r="13" /><circle cx="17" cy="17" r="5" /></g>}
+            {m.shape === 'diamond' && <path d="M17 2 32 17 17 32 2 17Z M17 10 24 17 17 24 10 17Z" fill="currentColor" fill-rule="evenodd" />}
+            {m.shape === 'leaf' && <path d="M5 29C5 14 15 5 30 4c0 15-9 25-25 25Zm4-4c6-5 11-10 16-17" fill="currentColor" stroke="#fff" stroke-width="1.5" />}
+            {m.shape === 'circle' && <g fill="currentColor"><circle cx="17" cy="17" r="15" /><path d="M10 17h14M17 10v14" stroke="#fff" stroke-width="3.5" /></g>}
+            {m.shape === 'grid' && <g fill="currentColor">{[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => <rect x={2 + c * 11} y={2 + r * 11} width="8" height="8" rx={(r + c) % 2 ? 4 : 1} />))}</g>}
+          </svg>
+          <span class="font-display text-[15px] font-bold uppercase leading-[1.05] tracking-wide md:text-base">{name}</span>
+        </li>
+      );
+    })}
+  </ul>
+</section>

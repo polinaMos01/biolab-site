@@ -1,0 +1,34 @@
+---
+import Prev from '../assets/icons/slider-prev.svg';
+import Next from '../assets/icons/slider-next.svg';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  label: string;
+  /** classes for the scrolling track (gap etc.) */
+  trackClass?: string;
+  /** vertical position of the desktop arrows, as CSS top value */
+  arrowTop?: string;
+  class?: string;
+}
+const { lang, label, trackClass = 'gap-2.5 md:gap-5', arrowTop = '50%', class: cls } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class:list={['relative', cls]} data-carousel role="region" aria-roledescription="carousel" aria-label={label}>
+  <div class:list={['no-scrollbar flex snap-x snap-mandatory overflow-x-auto scroll-smooth', trackClass]} data-track tabindex="0">
+    <slot />
+  </div>
+  <div class="mt-7 flex justify-center gap-[93px] lg:mt-0">
+    <button type="button" data-prev aria-label={t.common.prev} class="grid size-[46px] place-items-center rounded-full transition hover:brightness-110 disabled:opacity-40 lg:absolute lg:-left-[65px] lg:-translate-y-1/2" style={`top:${arrowTop}`}>
+      <Prev width={46} height={46} aria-hidden="true" class="-rotate-90" />
+    </button>
+    <button type="button" data-next aria-label={t.common.next} class="grid size-[46px] place-items-center rounded-full transition hover:brightness-110 disabled:opacity-40 lg:absolute lg:-right-[65px] lg:-translate-y-1/2" style={`top:${arrowTop}`}>
+      <Next width={46} height={46} aria-hidden="true" class="rotate-90" />
+    </button>
+  </div>
+</div>
+<style>
+  @media (width < 64rem) { [data-carousel] [data-prev], [data-carousel] [data-next] { top: auto !important; } }
+</style>

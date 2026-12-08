@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import Pattern from '../assets/icons/cat-pattern.svg';
+import ArrowBig from '../assets/icons/arrow-big-grey.svg';
+import ArrowGreen from '../assets/icons/arrow-green.svg';
+import { url, useTranslations, type Lang } from '../i18n';
+import { categoryImages, type CategoryId } from '../data/products';
+
+interface Props { lang: Lang; id: CategoryId; class?: string }
+const { lang, id, class: cls } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<a href={url(lang, `catalog/${id}`)} class:list={['group relative block aspect-[274/238] overflow-hidden rounded-card bg-surface', cls]}>
+  <Pattern aria-hidden="true" class="pointer-events-none absolute inset-0 size-full" preserveAspectRatio="none" />
+  <span class="relative block max-w-[92%] px-2 pt-3 font-display text-[13px] uppercase leading-tight text-black md:px-3 md:pt-[27px] md:text-xl md:leading-normal">{t.categories[id].name}</span>
+  <Image src={categoryImages[id]} alt="" widths={[180, 360]} sizes="(min-width: 768px) 160px, 100px" class="absolute left-[4%] top-[27%] h-[58%] w-auto object-contain transition-transform duration-300 group-hover:scale-105 md:left-[2%]" />
+  <span class="absolute bottom-[10%] right-[5%] size-[26px] rotate-45 md:size-[34px]" aria-hidden="true">
+    <ArrowBig width={29} height={35} class="absolute inset-0 m-auto h-full w-auto transition-opacity group-hover:opacity-0" />
+    <ArrowGreen width={29} height={35} class="absolute inset-0 m-auto h-full w-auto opacity-0 transition-opacity group-hover:opacity-100" />
+  </span>
+</a>

@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import classic from '../assets/img/cat-classic.png';
+import digital from '../assets/img/cat-digital.png';
+import bacteria from '../assets/img/buy-bacteria.png';
+import { url, useTranslations, type Lang } from '../i18n';
+
+interface Props { lang: Lang; class?: string }
+const { lang, class: cls } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class:list={['container-site', cls]} aria-labelledby="where-title">
+  <div class="flex flex-col md:flex-row md:items-start">
+    <div class="order-2 relative mx-auto mt-6 h-[300px] w-[300px] shrink-0 md:order-1 md:mx-0 md:mt-0 md:h-[518px] md:w-[396px]" aria-hidden="true">
+      <Image src={classic} alt="" widths={[400, 800]} sizes="(min-width: 768px) 454px, 300px" class="absolute left-[60px] top-0 w-[250px] md:left-0 md:w-[454px] md:max-w-none" />
+      <Image src={digital} alt="" widths={[300, 600]} sizes="(min-width: 768px) 416px, 230px" class="absolute -left-[8px] top-[70px] w-[230px] md:-left-[119px] md:top-[103px] md:w-[416px] md:max-w-none" />
+      <Image src={bacteria} alt="" widths={[120, 240]} sizes="117px" class="absolute left-[20px] top-[72px] w-[84px] md:-left-[49px] md:top-[110px] md:w-[117px]" />
+    </div>
+    <div class="order-1 md:order-2 md:pt-[60px]">
+      <h2 id="where-title" class="h-section">{t.where.title}</h2>
+      <div class="mt-9 flex max-w-[666px] flex-col gap-[18px] text-black md:mt-[86px]">
+        <p class="font-display text-base font-bold">{t.where.subtitle}</p>
+        <p class="font-body text-sm font-light md:text-base">{t.where.text}</p>
+      </div>
+      <a href={url(lang, 'where-to-buy')} class="mt-8 flex h-11 w-full items-center justify-center rounded-pill bg-brand-blue text-base text-white transition hover:brightness-110 md:mt-[47px] md:w-[245px]">{t.where.cta}</a>
+    </div>
+  </div>
+</section>

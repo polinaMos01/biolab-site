@@ -1,0 +1,430 @@
+{
+  "meta": {
+    "siteName": "Biolab",
+    "defaultDescription": "Biolab — modern microscopes for science, education and medicine. Biological, stereo, inverted, fluorescence and digital microscopes with EU-wide delivery.",
+    "homeTitle": "Biolab — Microscopes for science, education and medicine",
+    "catalogTitle": "Microscope catalog",
+    "catalogDescription": "Browse the full Biolab range: biological, stereo, inverted, fluorescence and digital microscopes plus optical accessories.",
+    "aboutTitle": "About Biolab",
+    "aboutDescription": "Biolab designs reliable microscopes for schools, universities, laboratories and clinics. Learn about our mission, history and quality standards.",
+    "whereTitle": "Where to buy Biolab microscopes",
+    "whereDescription": "Find an official Biolab reseller near you or order directly from our online store with delivery across the EU.",
+    "dealersTitle": "Become a Biolab dealer",
+    "dealersDescription": "Partner with Biolab: dealer pricing, marketing support, demo units and fast EU logistics for resellers of laboratory equipment.",
+    "contactsTitle": "Contact Biolab",
+    "contactsDescription": "Get in touch with the Biolab team for product advice, quotes, service and warranty questions.",
+    "cartTitle": "Your cart",
+    "cartDescription": "Review the microscopes in your cart and place your order.",
+    "newsTitle": "News",
+    "newsDescription": "News from the world of microscopy and updates from Biolab.",
+    "privacyTitle": "Privacy policy",
+    "termsTitle": "Terms of sale",
+    "notFoundTitle": "Page not found"
+  },
+  "demo": "Demo project — Biolab is a fictional brand. No real orders, payments or personal data are processed.",
+  "nav": {
+    "home": "Home",
+    "about": "About us",
+    "where": "Where to buy",
+    "dealers": "For dealers",
+    "contacts": "Contacts",
+    "catalog": "Catalog",
+    "cart": "Cart",
+    "news": "News",
+    "documents": "Documents",
+    "privacy": "Privacy policy",
+    "terms": "Terms of sale",
+    "sitemap": "Sitemap",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "skip": "Skip to content",
+    "language": "Language",
+    "breadcrumbs": "Breadcrumbs"
+  },
+  "header": {
+    "searchPlaceholder": "Find your microscope",
+    "searchLabel": "Search microscopes",
+    "searchNoResults": "No microscopes match your search.",
+    "searchSeeAll": "Open the full catalog",
+    "callback": "Request a call",
+    "login": "Sign in",
+    "cartLabel": "Cart, {count} items",
+    "call": "Call us",
+    "email": "Email us"
+  },
+  "login": {
+    "title": "Sign in",
+    "demoNote": "This is a demo: accounts are not available on this portfolio site.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "success": "Demo only — you would now be signed in.",
+    "close": "Close"
+  },
+  "callback": {
+    "title": "Request a call",
+    "text": "Leave your number and a Biolab specialist will call you back during business hours (Mon–Fri, 9:00–18:00 CET).",
+    "submit": "Call me back",
+    "success": "Thank you! In this demo no request is sent, but on a live site we would call you shortly."
+  },
+  "home": {
+    "heroTitle1": "Microscopes",
+    "heroTitle2": "Biolab",
+    "heroText": "Modern microscopes for science, education and medicine — precision proven in practice",
+    "heroCatalog": "Browse models",
+    "heroPick": "Help me choose",
+    "features": [
+      { "title": "01 / Reliable optics", "text": "Hard-coated glass lenses built for years of daily use." },
+      { "title": "02 / Flexible setup", "text": "Configured for any task, from classroom to research lab." },
+      { "title": "03 / Even illumination", "text": "Dimmable LED lighting that stays cool and bright." },
+      { "title": "04 / Expert support", "text": "Two-year warranty and help from application specialists." }
+    ],
+    "productsTitle": "Our products",
+    "productsText": "From entry-level student models to professional laboratory systems — everything you need for clear observation and analysis.",
+    "quizTitle": "Find your ideal microscope ",
+    "quizAccent": "in 1 minute",
+    "quizText": "Answer a few quick questions and we'll suggest models that match your level and tasks",
+    "quizStart": "Start the quiz",
+    "chooseTitle": "Choose your Biolab",
+    "chooseText": "From entry-level student models to professional laboratory systems — everything you need for clear observation and analysis.",
+    "applicationsTitle": "Applications",
+    "applicationsText": "Microscopes open up a world invisible to the naked eye — from biology and medicine to materials science and education",
+    "clientsTitle": "Our clients",
+    "newsTitle": "News",
+    "newsAll": "All news",
+    "readMore": "Read more"
+  },
+  "applications": [
+    { "id": "biology", "title": "Biology", "text": "Studying cells, tissues and the life processes of living organisms." },
+    { "id": "medicine", "title": "Medicine", "text": "Disease diagnostics, research and routine clinical analysis." },
+    { "id": "microbiology", "title": "Microbiology", "text": "Observing bacteria, fungi and protozoa; checking culture purity." },
+    { "id": "education", "title": "Education", "text": "Teaching pupils and students and running practical lab sessions." },
+    { "id": "kids", "title": "Kids", "text": "A safe first look at the micro-world and first steps in science." },
+    { "id": "chemistry", "title": "Chemistry", "text": "Examining substances, reactions and crystal structures." },
+    { "id": "pharma", "title": "Pharma", "text": "Quality control of medicines, raw materials and finished products." },
+    { "id": "ecology", "title": "Ecology", "text": "Monitoring water, soil and air and detecting contamination." }
+  ],
+  "quiz": {
+    "title": "Find your microscope",
+    "step": "Question {n} of {total}",
+    "back": "Back",
+    "restart": "Start again",
+    "resultTitle": "We recommend",
+    "resultCta": "See these models",
+    "close": "Close",
+    "questions": [
+      {
+        "q": "Who will use the microscope?",
+        "a": [
+          { "label": "A child or beginner", "score": "digital" },
+          { "label": "School or university students", "score": "biological" },
+          { "label": "A professional laboratory", "score": "inverted" }
+        ]
+      },
+      {
+        "q": "What will you look at most often?",
+        "a": [
+          { "label": "Thin slides: cells, blood, bacteria", "score": "biological" },
+          { "label": "Solid objects: insects, minerals, circuit boards", "score": "stereo" },
+          { "label": "Live cell cultures in flasks", "score": "inverted" },
+          { "label": "Fluorescently labelled samples", "score": "fluorescence" }
+        ]
+      },
+      {
+        "q": "Do you need to capture images?",
+        "a": [
+          { "label": "Yes, on a screen or computer", "score": "digital" },
+          { "label": "Sometimes — a camera port is enough", "score": "biological" },
+          { "label": "No, eyepieces are fine", "score": "stereo" }
+        ]
+      }
+    ]
+  },
+  "testimonials": [
+    { "quote": "Excellent image quality and very easy to use. My students genuinely enjoy their practical sessions now!", "name": "Claire M.", "role": "Biology teacher, secondary school in Lyon" },
+    { "quote": "We equipped our training lab with twelve B-50s. Two years in, not a single optical fault — and the service team answers the same day.", "name": "Dr. Tomas R.", "role": "Head of training laboratory, Brno" },
+    { "quote": "The S-15 stereo zoom is now our go-to for inspecting solder joints. Sharp from edge to edge, and the ring light is superb.", "name": "Ines V.", "role": "QA engineer, electronics manufacturer, Porto" }
+  ],
+  "testimonialsLabel": "Customer reviews",
+  "clients": [
+    "Northfield University", "Helix Diagnostics", "Aster Pharma", "Lumen BioLabs",
+    "Rivergate Clinic", "Ecotest Lab", "Saint-Clair Academy", "Nanoform Institute",
+    "Verdant Agro", "Cellwise Research", "Meridian Hospital", "Quartz Materials"
+  ],
+  "product": {
+    "rrp": "Retail price:",
+    "addToCart": "Add to cart",
+    "added": "Added",
+    "buyOneClick": "Buy in 1 click",
+    "details": "View details",
+    "sku": "SKU",
+    "reviews": "Reviews ({count})",
+    "print": "Print",
+    "download": "Download spec sheet",
+    "vat": "incl. VAT",
+    "vatHint": "Price includes 20% VAT",
+    "rrpLong": "Recommended retail price:",
+    "inStock": "In stock",
+    "lowStock": "Few left",
+    "qty": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "certificate": "CE-marked · RoHS compliant · 2-year warranty",
+    "tabs": { "description": "Description", "specs": "Specifications", "documents": "Documents", "video": "Video", "gallery": "Gallery" },
+    "usedFor": "Typical uses",
+    "inBox": "In the box",
+    "specsTitle": "Specifications",
+    "documentsTitle": "Documents and certificates",
+    "docUserManual": "User manual — {name} (PDF)",
+    "docCe": "EU declaration of conformity — {name} (PDF)",
+    "videoTitle": "Video",
+    "videoCaption": "{name}: setup and first look",
+    "videoNote": "Video preview — playback is disabled in this demo.",
+    "galleryTitle": "Gallery",
+    "relatedTitle": "Related products",
+    "reviewsTitle": "Product reviews",
+    "leaveReview": "Write a review",
+    "reviewDemo": "Reviews are read-only in this demo.",
+    "thumb": "Show image {n}",
+    "oneClickDone": "Thanks! In this demo no order is placed, but a manager would call you to confirm."
+  },
+  "catalog": {
+    "title": "Biolab microscope catalog",
+    "text": "From entry-level student models to professional laboratory systems — everything you need for clear observation and analysis.",
+    "filters": "Filters",
+    "category": "Microscope type",
+    "application": "Application",
+    "optics": "Optical head",
+    "magnification": "Max. magnification",
+    "price": "Price, €",
+    "priceFrom": "From",
+    "priceTo": "To",
+    "apply": "Show",
+    "reset": "Reset",
+    "showMore": "Show more",
+    "found": "{count} models",
+    "empty": "No models match these filters. Try resetting them.",
+    "openFilters": "Filters",
+    "closeFilters": "Close filters",
+    "promoTitle": "Our offers",
+    "promoAll": "All offers",
+    "promos": [
+      { "title": "Back to school: −15% on student microscopes", "text": "Equip a whole classroom with B-10 and S-20 models. Discount applies automatically to orders of 5+ units until 30 September.", "cta": "See student models", "href": "catalog/biological" },
+      { "title": "Free camera with every trinocular", "text": "Order a B-80 Trinocular Pro or F-700 and get a Biolab Cam 5 MP USB camera at no extra cost.", "cta": "See trinocular models", "href": "catalog/fluorescence" }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "helpTitle": "Not sure which ",
+    "helpAccent": "microscope to choose?",
+    "helpText": "Send us a request and our application specialists will help you pick the right model.",
+    "helpSubmit": "Send request"
+  },
+  "optics": { "monocular": "Monocular", "binocular": "Binocular", "trinocular": "Trinocular", "digital": "Digital screen", "none": "—" },
+  "faq": [
+    { "q": "How do I choose a microscope?", "a": "Start with what you will observe. Thin, transparent slides (cells, blood, bacteria) need a biological microscope; solid objects such as insects, minerals or circuit boards need a stereo microscope; live cultures in flasks need an inverted model. Not sure? Take our one-minute quiz or send us a request — a specialist will reply within one business day." },
+    { "q": "Is there a warranty?", "a": "Yes. Every Biolab microscope comes with a 2-year warranty covering optics, mechanics and electronics, and LED illuminators are covered for 5 years. Service is handled by Biolab or our authorised partners across the EU." },
+    { "q": "Are you an online store only, or do you have a showroom?", "a": "We sell online with delivery across the EU, and you can also see and try our microscopes at authorised resellers. The “Where to buy” page lists partners with demo units near you." },
+    { "q": "How fast is delivery?", "a": "Models in stock ship within 1–2 business days. Delivery takes 2–5 business days within the EU and is free for orders over €300." }
+  ],
+  "category": {
+    "otherTitle": "Other categories",
+    "advantages": [
+      { "title": "Precision — optics trusted by specialists", "text": "A crisp image at every magnification, meeting the needs of science and medicine." },
+      { "title": "Accessibility — equipment for any task", "text": "From school models to professional systems: solutions for every budget and level." },
+      { "title": "Reliability — instruments that last", "text": "Durable materials, stable performance and support proven over years of use." }
+    ]
+  },
+  "categories": {
+    "biological": {
+      "name": "Biological",
+      "title": "Biological microscopes",
+      "titleAccent": "Biolab — precision and reliability for learning and science",
+      "text": "Suitable for teaching, home research and laboratory practice. Simple, dependable instruments at a sensible price.",
+      "seo": "Biological microscopes for schools, universities and labs: monocular, binocular and trinocular models with up to 1000× magnification."
+    },
+    "stereo": {
+      "name": "Stereo",
+      "title": "Stereo microscopes",
+      "titleAccent": "Biolab — true 3D view of solid objects",
+      "text": "Low magnification, long working distance and an upright, three-dimensional image — ideal for dissection, botany, geology and electronics inspection.",
+      "seo": "Stereo and zoom microscopes for dissection, inspection and education, with LED top and bottom lighting."
+    },
+    "inverted": {
+      "name": "Inverted",
+      "title": "Inverted microscopes",
+      "titleAccent": "Biolab — made for living cell cultures",
+      "text": "Objectives below the stage let you observe cells directly in flasks, Petri dishes and multi-well plates, with phase contrast as standard.",
+      "seo": "Inverted microscopes with phase contrast for cell culture, IVF and biotech laboratories."
+    },
+    "fluorescence": {
+      "name": "Fluorescence",
+      "title": "Fluorescence microscopes",
+      "titleAccent": "Biolab — bright, specific, quantifiable",
+      "text": "LED epi-fluorescence with interchangeable filter cubes for immunofluorescence, FISH and microbiology — no mercury lamps, no warm-up time.",
+      "seo": "LED fluorescence microscopes with B, G and U filter sets for research and clinical labs."
+    },
+    "digital": {
+      "name": "Digital",
+      "title": "Digital microscopes",
+      "titleAccent": "Biolab — see it on screen, share it instantly",
+      "text": "Built-in cameras and screens make it easy to show, record and discuss what you see — perfect for classrooms, kids and quick inspection.",
+      "seo": "Digital microscopes with built-in LCD screens and cameras for education and inspection."
+    },
+    "accessories": {
+      "name": "Accessories",
+      "title": "Optical accessories",
+      "titleAccent": "Biolab — upgrade and extend your microscope",
+      "text": "Eyepieces, objectives and imaging accessories compatible with standard 23.2 mm and RMS-thread microscopes.",
+      "seo": "Microscope eyepieces, objectives and accessories compatible with Biolab and standard microscopes."
+    }
+  },
+  "contact": {
+    "title": "Still have questions? ",
+    "accent": "Get in touch!",
+    "text": "Fill in the form below and we'll get back to you within one business day.",
+    "name": "Name",
+    "phone": "Phone number",
+    "email": "Email",
+    "message": "Message",
+    "submit": "Send",
+    "consent": "By clicking Send you accept our ",
+    "consentLink": "privacy policy",
+    "consentRequired": "Please accept the privacy policy to continue.",
+    "required": "Please fill in this field.",
+    "success": "Thank you! This is a demo, so nothing was sent — on a live site our team would reply within one business day."
+  },
+  "where": {
+    "title": "Where to buy Biolab microscopes?",
+    "subtitle": "Our microscopes are available from official partners and distributors across the European Union",
+    "text": "You can buy Biolab microscopes from our authorised partners and distributors. We work with leading laboratory suppliers across Europe to make our equipment accessible to schools, universities, medical and research laboratories. On the “Dealers” page you will find partners with their contacts and websites. Buying from an official distributor guarantees genuine equipment, complete documentation and full warranty service.",
+    "cta": "Find a dealer",
+    "pageText": "Order directly from the Biolab online store or visit one of our authorised resellers to see the microscopes in person.",
+    "onlineTitle": "Online store",
+    "onlineText": "Order on this site with delivery to any EU country in 2–5 business days. Free delivery over €300.",
+    "onlineCta": "Go to catalog",
+    "partnersTitle": "Authorised resellers",
+    "demoUnits": "Demo units available",
+    "partners": [
+      { "name": "Labora Scientific", "city": "Lyon, France", "type": "Education & research" },
+      { "name": "OptiMed Supply", "city": "Brussels, Belgium", "type": "Clinical laboratories" },
+      { "name": "Kessler Labortechnik", "city": "Munich, Germany", "type": "Research & industry" },
+      { "name": "Aula Ciencia", "city": "Valencia, Spain", "type": "Schools & universities" },
+      { "name": "Microvista", "city": "Milan, Italy", "type": "Education & hobby" },
+      { "name": "Nordlab Instruments", "city": "Aarhus, Denmark", "type": "Research & biotech" }
+    ]
+  },
+  "dealers": {
+    "title": "Become a Biolab dealer",
+    "text": "We are expanding our network of authorised resellers across Europe. Join us and offer your customers reliable microscopes with strong margins and dependable support.",
+    "benefitsTitle": "Why partner with Biolab",
+    "benefits": [
+      { "title": "Dealer pricing", "text": "Tiered discounts from the first order and transparent recommended retail prices." },
+      { "title": "Demo units", "text": "Discounted demonstration microscopes for your showroom and trade fairs." },
+      { "title": "Marketing kit", "text": "Product photos, spec sheets and texts in 6 languages, ready to use." },
+      { "title": "Fast logistics", "text": "Stock in our EU warehouse, dispatch within 48 hours, drop-shipping available." }
+    ],
+    "formTitle": "Apply to become a dealer",
+    "company": "Company",
+    "country": "Country",
+    "submit": "Send application"
+  },
+  "contactsPage": {
+    "title": "Contacts",
+    "text": "Questions about a model, a quote for your lab or help with service — we're happy to help.",
+    "salesTitle": "Sales & advice",
+    "serviceTitle": "Service & warranty",
+    "hours": "Mon–Fri, 9:00–18:00 CET",
+    "addressTitle": "Office",
+    "address": "Biolab Optics (demo company), 12 Rue de l'Exemple, 69007 Lyon, France",
+    "serviceEmail": "service@biolab-microscopes.com"
+  },
+  "about": {
+    "heroTitle1": "Biolab — ",
+    "heroAccent": "precise microscopes",
+    "heroTitle2": " for science, medicine and education",
+    "heroLead": "We build instruments that help people see more and discover something new every day.",
+    "heroCta": "Go to catalog",
+    "mission": "Our mission is to make quality microscopes accessible to schools, universities, laboratories and clinics.",
+    "historyTitle": "Company history",
+    "historyLead": "From a small optics workshop to a European brand",
+    "history": [
+      "Biolab began as an answer to the need for modern, convenient and durable microscopes.",
+      "Over the years we have released dozens of models — from student instruments for schools to professional systems for medical and research laboratories.",
+      "Today Biolab microscopes are used in educational and scientific institutions across Europe."
+    ],
+    "documentsTitle": "Documents and guarantees",
+    "documentsText": "We provide a complete set of documentation for every Biolab product. All equipment carries a warranty, and service support is available through our official partners.",
+    "documents": ["ISO 9001 certificate", "CE declaration", "RoHS compliance", "Warranty terms", "Service network", "Calibration report"]
+  },
+  "cart": {
+    "title1": "Complete your ",
+    "titleAccent": "order",
+    "title2": " for Biolab microscopes",
+    "empty": "Your cart is empty.",
+    "emptyCta": "Go to catalog",
+    "remove": "Remove {name}",
+    "summary": "Your order:",
+    "items": "Items ({count})",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "total": "Total",
+    "yourDetails": "Your details:",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "vatId": "VAT number (optional)",
+    "promo": "Promo code",
+    "promoApply": "Apply",
+    "promoOk": "Promo code applied: −10%",
+    "promoBad": "This promo code is not valid.",
+    "promoHint": "Try AUTUMN10",
+    "checkout": "Place order",
+    "backToCatalog": "Back to catalog",
+    "success": "Thank you! This is a demo — no order was placed and no payment taken.",
+    "mayNeed": "You may also need",
+    "partnersTitle": "Explore our partners' products",
+    "partners": [
+      { "name": "Labora Scientific", "text": "Lab glassware and consumables for schools" },
+      { "name": "Kessler Labortechnik", "text": "Centrifuges and incubators for research labs" },
+      { "name": "Microvista", "text": "Prepared slide sets and staining kits" },
+      { "name": "Nordlab Instruments", "text": "Microscope cameras and imaging software" }
+    ]
+  },
+  "news": [
+    { "slug": "super-resolution-record", "title": "A new record in optical microscopy", "excerpt": "Researchers have demonstrated a light microscope able to resolve structures smaller than 10 nanometres.", "date": "2026-11-18", "body": ["A team of European researchers has demonstrated a light-microscopy technique that resolves structures smaller than 10 nanometres — a scale previously reserved for electron microscopes.", "The method combines expansion microscopy with structured illumination, making it possible to study proteins and viruses in near-native conditions.", "For teaching and routine labs nothing changes overnight, but the work shows how much headroom optical microscopy still has."] },
+    { "slug": "digital-microscopes-classrooms", "title": "Digital microscopes go mainstream in classrooms", "excerpt": "Universities across Europe are adopting microscopes that stream straight to tablets and laptops.", "date": "2026-10-29", "body": ["Several universities across Europe have started rolling out digital microscopes that connect to tablets and laptops, so a whole group can see the same image in real time.", "Teachers report that students ask more questions when they can annotate and save what they see.", "Our D-1 and D-2 models were designed with exactly this classroom workflow in mind."] },
+    { "slug": "inverted-microscopes-pharma", "title": "Inverted microscopes in pharma", "excerpt": "Pharmaceutical companies are moving to a new generation of inverted microscopes for cell-culture QC.", "date": "2026-10-07", "body": ["Pharmaceutical manufacturers are switching to a new generation of inverted microscopes for quality control of cell cultures and biologics development.", "Brighter LED phase contrast and better ergonomics mean shorter inspection times and fewer contamination risks.", "The Biolab I-300 brings these features to smaller labs at an accessible price."] },
+    { "slug": "portable-field-microscopes", "title": "Portable microscopes for field research", "excerpt": "Compact microscopes weighing under 1 kg are being tested for on-site water and soil analysis.", "date": "2026-09-16", "body": ["Compact microscopes weighing less than a kilogram are being tested by environmental teams for on-site analysis of water and soil samples.", "Battery-powered LED lighting and robust housings make them practical for expeditions and school field trips alike.", "Portability is one of the directions we are exploring for future Biolab models."] }
+  ],
+  "footer": {
+    "copyright": "© {year} Biolab.",
+    "rights": "All rights reserved.",
+    "partners": "Partner sites:",
+    "callback": "Request a call"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you're looking for may have moved — or it was too small to see even with our microscopes.",
+    "home": "Back to home",
+    "catalog": "Open catalog"
+  },
+  "legal": {
+    "privacy": [
+      "This website is a portfolio demonstration. Biolab is a fictional brand and no real company processes your data.",
+      "Forms on this site do not transmit information anywhere. Your cart is stored only in your browser (localStorage) and can be cleared at any time by emptying the cart or clearing site data.",
+      "We do not use analytics, advertising cookies or third-party trackers."
+    ],
+    "terms": [
+      "This website is a portfolio demonstration. No goods are sold and no payments are taken.",
+      "Prices, specifications and availability shown are illustrative and do not constitute an offer.",
+      "Product photographs are design assets used for demonstration purposes."
+    ]
+  },
+  "common": {
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "currency": "€"
+  }
+}

@@ -1,0 +1,22 @@
+---
+import { locales, localeNames, switchLangPath, useTranslations, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const path = Astro.url.pathname;
+---
+
+<nav aria-label={t.nav.language}>
+  <ul class="flex items-center gap-1">
+    {locales.map((l, i) => (
+      <li class="flex items-center gap-1">
+        {i > 0 && <span aria-hidden="true" class="text-placeholder">/</span>}
+        {l === lang ? (
+          <span aria-current="true" class="text-brand-blue uppercase" title={localeNames[l]}>{l}</span>
+        ) : (
+          <a href={switchLangPath(path, l)} hreflang={l} lang={l} class="uppercase hover:text-brand-blue" title={localeNames[l]} data-lang-link>{l}</a>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>

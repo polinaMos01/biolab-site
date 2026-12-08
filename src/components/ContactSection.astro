@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import defaultImg from '../assets/img/contact-microscope.png';
+import { url, useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  accent?: string;
+  text?: string;
+  submit?: string;
+  image?: ImageMetadata;
+  /** Extra fields (dealer form) */
+  dealer?: boolean;
+  id?: string;
+  class?: string;
+}
+const { lang, image = defaultImg, dealer = false, id = 'contact', class: cls } = Astro.props;
+const t = useTranslations(lang);
+const title = Astro.props.title ?? t.contact.title;
+const accent = Astro.props.accent ?? t.contact.accent;
+const text = Astro.props.text ?? t.contact.text;
+const submit = Astro.props.submit ?? t.contact.submit;
+const field = 'w-full border-b border-line bg-transparent px-6 py-3 font-display text-lg leading-none text-ink outline-none placeholder:text-black/40 focus:border-brand-blue';
+const fields = dealer
+  ? [
+      { name: 'company', label: t.dealers.company, type: 'text', auto: 'organization' },
+      { name: 'country', label: t.dealers.country, type: 'text', auto: 'country-name' },
+      { name: 'name', label: t.contact.name, type: 'text', auto: 'name' },
+      { name: 'email', label: t.contact.email, type: 'email', auto: 'email' },
+    ]
+  : [
+      { name: 'name', label: t.contact.name, type: 'text', auto: 'name' },
+      { name: 'phone', label: t.contact.phone, type: 'tel', auto: 'tel' },
+    ];
+---
+
+<section id={id} class:list={['container-site', cls]} aria-labelledby={`${id}-title`}>
+  <div class="relative rounded-card bg-surface px-[18px] pt-[30px] pb-0 md:px-[44px] md:pt-[59px] md:pb-[58px]">
+    <div class="relative z-10 flex max-w-[673px] flex-col gap-10 md:gap-[68px]">
+      <div class="flex flex-col gap-5">
+        <h2 id={`${id}-title`} class="font-display text-[28px] uppercase leading-tight text-ink md:text-4xl md:leading-normal">
+          {title}<br /><span class="font-bold text-accent-green underline decoration-1 underline-offset-[6px]">{accent}</span>
+        </h2>
+        <p class="max-w-[488px] font-body text-base leading-[1.1] text-black/80">{text}</p>
+      </div>
+      <form class="flex flex-col gap-10 md:gap-[68px]" data-demo-form novalidate>
+        <div class="flex w-full max-w-[488px] flex-col gap-3">
+          {fields.map((f) => (
+            <>
+              <label class="sr-only" for={`${id}-${f.name}`}>{f.label}</label>
+              <input id={`${id}-${f.name}`} name={f.name} type={f.type} autocomplete={f.auto} required placeholder={f.label} class={field} />
+            </>
+          ))}
+          <label class="sr-only" for={`${id}-message`}>{t.contact.message}</label>
+          <textarea id={`${id}-message`} name="message" rows="1" placeholder={t.contact.message} class:list={[field, 'resize-none field-sizing-content min-h-[43px]']}></textarea>
+        </div>
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:gap-[15px]">
+          <button type="submit" class="flex h-11 w-full shrink-0 items-center justify-center rounded-pill bg-brand-blue text-base text-white transition hover:brightness-110 md:w-[245px]">{submit}</button>
+          <label class="flex max-w-[411px] cursor-pointer items-start gap-1 font-body text-base font-light leading-none text-[#010101]">
+            <span class="grid size-5 shrink-0 place-items-center">
+              <input type="checkbox" name="consent" required class="peer size-4 cursor-pointer appearance-none rounded-[4px] border border-[#171717] checked:border-brand-blue checked:bg-brand-blue" />
+            </span>
+            <span>{t.contact.consent}<a href={url(lang, 'privacy')} class="underline underline-offset-2 hover:text-brand-blue">{t.contact.consentLink}</a></span>
+          </label>
+        </div>
+        <p class="hidden rounded-xl bg-white p-4 text-base text-deep-green" role="status" data-success>{t.contact.success}</p>
+      </form>
+    </div>
+    <Image src={image} alt="" widths={[360, 720, 900]} sizes="(min-width: 768px) 447px, 340px" class="pointer-events-none relative mx-auto -mb-6 mt-4 w-[306px] max-w-full md:absolute md:right-[59px] md:top-[41px] md:m-0 md:w-[447px] max-lg:md:w-[340px]" />
+  </div>
+</section>

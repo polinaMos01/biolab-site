@@ -1,0 +1,25 @@
+---
+// Root: send visitors to their language (French browsers -> /fr/, everyone else -> /en/).
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Biolab — Microscopes</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL('/en/', Astro.site).href} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site).href} />
+    <link rel="alternate" hreflang="fr" href={new URL('/fr/', Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site).href} />
+    <script is:inline>
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+      location.replace(/^fr\b/i.test(l) ? '/fr/' : '/en/');
+    </script>
+    <meta http-equiv="refresh" content="1; url=/en/" />
+  </head>
+  <body>
+    <p><a href="/en/">Biolab — English</a> · <a href="/fr/">Biolab — Français</a></p>
+  </body>
+</html>
