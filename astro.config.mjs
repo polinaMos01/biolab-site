@@ -33,8 +33,8 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: { en: 'en-GB', fr: 'fr-FR' },
       },
-      // skip the 404 page and the language-redirect root
-      filter: (page) => !page.includes('/404') && page !== `${SITE}${BASE}/`,
+      // skip noindex pages (404, cart) and the language-redirect root
+      filter: (page) => !/\/(404|cart)\/?$/.test(page) && page !== `${SITE}${BASE}/`,
     }),
   ],
 });

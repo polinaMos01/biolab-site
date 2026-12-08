@@ -1,6 +1,6 @@
 # Biolab — microscope store (portfolio case)
 
-**Live:** _production URL added after deploy_
+**Live:** https://polinamos01.github.io/biolab-site/ ([English](https://polinamos01.github.io/biolab-site/en/) · [Français](https://polinamos01.github.io/biolab-site/fr/))
 
 Biolab is a fictional brand of laboratory and educational microscopes. This repository is a production‑quality static build of its online store, implemented pixel‑close from a Figma design (desktop 1440 px and mobile 390 px) in English and French.
 
@@ -11,7 +11,7 @@ Biolab is a fictional brand of laboratory and educational microscopes. This repo
 | | |
 |---|---|
 | **Task** | Turn a 29‑frame Figma design into a fast, accessible, bilingual store front |
-| **Stack** | Astro 7 (static output) · TypeScript · Tailwind CSS v4 · `astro:assets` image pipeline |
+| **Stack** | Astro 7 (static output) · TypeScript · Tailwind CSS v4 · `astro:assets` image pipeline · GitHub Pages via GitHub Actions |
 | **Languages** | `/en/` (default) and `/fr/`: natural, not literal, translations; `hreflang`, language switcher, browser‑language redirect at `/` |
 | **Pages** | Home · Catalog with filters · 6 category pages · 15 product pages · About · Cart · Where to buy · Dealers · Contacts · News + articles · Privacy · Terms · 404 |
 | **Quality** | Lighthouse (mobile) 94–99 performance, 100 accessibility on audited pages, 100 best practices, 100 SEO |
@@ -37,6 +37,7 @@ Biolab is a fictional brand of laboratory and educational microscopes. This repo
 
 - **Contrast:** brand blue (#2a81b8 → #2474a6) and accent green (#6eab29 → #5e9622) are darkened a few percent so text meets WCAG AA. The difference is barely visible next to the Figma originals.
 - **Fictional replacements:** real client and partner logos from the mock‑up became fictional geometric wordmarks. Placeholder certificate tiles became illustrated document cards.
+- **Display font:** the design uses the commercial Magistral typeface; the site ships Saira (SIL Open Font License), a free face with a similar squared, technical feel.
 - **Currency and contacts:** content uses EUR prices, a fictional +33 1 99 00 xx xx number (a range reserved for fiction) and `hello@biolab-microscopes.com`.
 
 ## Project structure
@@ -61,3 +62,9 @@ npm run preview
 ```
 
 Node 22+ is required.
+
+## Deploy
+
+Every push to `main` builds the site with [`withastro/action`](https://github.com/withastro/action) and publishes it to GitHub Pages (`.github/workflows/deploy.yml`).
+
+The site lives under the `/biolab-site` base path, so internal URLs are always built with the `url()` / `withBase()` helpers in `src/i18n/index.ts`, never as hard-coded `/…` paths. To host it at a domain root, build with `BASE_PATH=/ SITE_URL=https://example.com npm run build`.
