@@ -2,7 +2,7 @@
 import LogoWhite from '../assets/icons/logo-white.svg';
 import Whatsapp from '../assets/icons/whatsapp.svg';
 import Telegram from '../assets/icons/telegram.svg';
-import { url, fmt, useTranslations, type Lang } from '../i18n';
+import { url, fmt, useTranslations, type Lang, withBase } from '../i18n';
 import { site, partnerSites } from '../data/site';
 
 interface Props { lang: Lang }
@@ -19,7 +19,7 @@ const cols = [
   [
     { href: url(lang, 'dealers'), label: t.nav.dealers },
     { href: url(lang, 'contacts'), label: t.nav.contacts },
-    { href: '/sitemap-index.xml', label: t.nav.sitemap },
+    { href: withBase('/sitemap-index.xml'), label: t.nav.sitemap },
   ],
   [
     { href: `${url(lang, 'about')}#documents`, label: t.nav.documents },

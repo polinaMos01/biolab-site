@@ -3,11 +3,14 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
-export const SITE = process.env.SITE_URL ?? 'https://biolab-site.vercel.app';
+// GitHub Pages project site: https://polinamos01.github.io/biolab-site/
+export const SITE = process.env.SITE_URL ?? 'https://polinamos01.github.io';
+export const BASE = process.env.BASE_PATH ?? '/biolab-site';
 
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
+  base: BASE,
   output: 'static',
   trailingSlash: 'ignore',
   i18n: {
@@ -30,7 +33,8 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: { en: 'en-GB', fr: 'fr-FR' },
       },
-      filter: (page) => !page.includes('/404'),
+      // skip the 404 page and the language-redirect root
+      filter: (page) => !page.includes('/404') && page !== `${SITE}${BASE}/`,
     }),
   ],
 });

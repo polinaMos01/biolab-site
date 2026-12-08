@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Modals from '../components/Modals.astro';
-import { htmlLang, locales, ogLocale, switchLangPath, useTranslations, type Lang } from '../i18n';
+import { htmlLang, locales, ogLocale, switchLangPath, useTranslations, type Lang, withBase, BASE } from '../i18n';
 import ogImage from '../assets/img/contact-microscope.png';
 import { getImage } from 'astro:assets';
 
@@ -20,7 +20,7 @@ const { lang, title, description, rawTitle = false, noindex = false } = Astro.pr
 const t = useTranslations(lang);
 const fullTitle = rawTitle ? title : `${title} | Biolab`;
 const desc = description ?? t.meta.defaultDescription;
-const site = Astro.site ?? new URL('https://biolab-site.vercel.app');
+const site = Astro.site ?? new URL('https://polinamos01.github.io');
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = new URL(pathname.endsWith('/') ? pathname : `${pathname}/`, site).href;
 const alternates = locales.map((l) => ({
@@ -32,7 +32,7 @@ const ogUrl = new URL(og.src, site).href;
 ---
 
 <!doctype html>
-<html lang={htmlLang[lang]}>
+<html lang={htmlLang[lang]} data-base={BASE}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,12 +42,12 @@ const ogUrl = new URL(og.src, site).href;
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
     <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <meta name="theme-color" content="#2a81b8" />
-    <link rel="preload" href="/fonts/Saira-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/Onest-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('/fonts/Saira-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={withBase('/fonts/Onest-Regular.woff2')} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Biolab" />

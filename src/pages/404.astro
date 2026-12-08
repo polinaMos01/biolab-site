@@ -37,7 +37,7 @@ const fr = dictionaries.fr.notFound;
   </section>
   <script is:inline>
     // Show the French message first on /fr/ URLs
-    if (location.pathname.startsWith('/fr')) {
+    if (location.pathname.indexOf(document.documentElement.dataset.base + '/fr') === 0) {
       var fr = document.querySelector('[data-nf="fr"]'), en = document.querySelector('[data-nf="en"]');
       if (fr && en) { en.parentNode.insertBefore(fr, en); fr.classList.remove('mt-10','border-t','pt-8'); en.classList.add('mt-10','border-t','border-[#e2e2e2]','pt-8'); document.documentElement.lang = 'fr'; }
     }

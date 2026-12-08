@@ -25,18 +25,31 @@ export function useTranslations(lang: Lang) {
   return dictionaries[lang] as Dict;
 }
 
-/** Build a localized, root-relative URL: url('fr', 'catalog') -> /fr/catalog */
-export function url(lang: Lang, path = ''): string {
-  const clean = path.replace(/^\/+|\/+$/g, '');
-  return clean ? `/${lang}/${clean}` : `/${lang}/`;
+/** Deploy base path without trailing slash: '' at a domain root, '/biolab-site' on GitHub Pages. */
+export const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+/** Prefix a root-relative path with the base: withBase('/favicon.svg') -> /biolab-site/favicon.svg */
+export function withBase(path = ''): string {
+  return `${BASE}/${path.replace(/^\/+/, '')}`;
 }
 
-/** Swap the locale segment of a pathname. */
+/** Strip the base from a pathname: /biolab-site/fr/catalog -> /fr/catalog */
+export function stripBase(pathname: string): string {
+  return BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) || '/' : pathname;
+}
+
+/** Build a localized URL including the base: url('fr', 'catalog') -> /biolab-site/fr/catalog */
+export function url(lang: Lang, path = ''): string {
+  const clean = path.replace(/^\/+|\/+$/g, '');
+  return withBase(clean ? `${lang}/${clean}` : `${lang}/`);
+}
+
+/** Swap the locale segment of a pathname (base-aware; input may include the base). */
 export function switchLangPath(pathname: string, to: Lang): string {
-  const parts = pathname.split('/');
+  const parts = stripBase(pathname).split('/');
   if (isLang(parts[1])) parts[1] = to;
   else parts.splice(1, 0, to);
-  return parts.join('/') || `/${to}/`;
+  return withBase(parts.join('/') || `/${to}/`);
 }
 
 const priceFormatters: Record<Lang, Intl.NumberFormat> = {

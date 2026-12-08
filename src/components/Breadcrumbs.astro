@@ -3,7 +3,7 @@ import { useTranslations, type Lang } from '../i18n';
 interface Props { lang: Lang; items: { label: string; href?: string }[] }
 const { lang, items } = Astro.props;
 const t = useTranslations(lang);
-const site = Astro.site ?? new URL('https://biolab-site.vercel.app');
+const site = Astro.site ?? new URL('https://polinamos01.github.io');
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
