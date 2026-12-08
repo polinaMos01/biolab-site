@@ -289,7 +289,17 @@
     "leaveReview": "Write a review",
     "reviewDemo": "Reviews are read-only in this demo.",
     "thumb": "Show image {n}",
-    "oneClickDone": "Thanks! In this demo no order is placed, but a manager would call you to confirm."
+    "oneClickDone": "Thanks! In this demo no order is placed, but a manager would call you to confirm.",
+    "availability": "Availability:",
+    "rating": "Rated {n} out of 5",
+    "galleryCaptions": [
+      "{name} on a teaching-lab bench, ready for a practical session.",
+      "Swapping objectives on the revolving nosepiece takes seconds.",
+      "Slide preparation: the routine every great observation starts with."
+    ],
+    "docFooter": "Biolab is a fictional brand created for a portfolio project. This document is a sample.",
+    "specSheet": "Specification sheet",
+    "priceLabel": "Price"
   },
   "catalog": {
     "title": "Biolab microscope catalog",

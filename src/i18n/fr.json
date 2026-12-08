@@ -289,7 +289,17 @@
     "leaveReview": "Laisser un avis",
     "reviewDemo": "Les avis sont en lecture seule dans cette démo.",
     "thumb": "Afficher l'image {n}",
-    "oneClickDone": "Merci ! Dans cette démo aucune commande n'est passée, mais un conseiller vous rappellerait pour confirmer."
+    "oneClickDone": "Merci ! Dans cette démo aucune commande n'est passée, mais un conseiller vous rappellerait pour confirmer.",
+    "availability": "Disponibilité :",
+    "rating": "Noté {n} sur 5",
+    "galleryCaptions": [
+      "{name} sur une paillasse de TP, prêt pour la séance.",
+      "Changer d’objectif sur la tourelle ne prend que quelques secondes.",
+      "Préparation des lames : la routine qui précède chaque belle observation."
+    ],
+    "docFooter": "Biolab est une marque fictive créée pour un projet de portfolio. Ce document est un exemple.",
+    "specSheet": "Fiche technique",
+    "priceLabel": "Prix"
   },
   "catalog": {
     "title": "Catalogue des microscopes Biolab",
