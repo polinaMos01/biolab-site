@@ -76,10 +76,22 @@
     "heroCatalog": "Browse models",
     "heroPick": "Help me choose",
     "features": [
-      { "title": "01 / Reliable optics", "text": "Hard-coated glass lenses built for years of daily use." },
-      { "title": "02 / Flexible setup", "text": "Configured for any task, from classroom to research lab." },
-      { "title": "03 / Even illumination", "text": "Dimmable LED lighting that stays cool and bright." },
-      { "title": "04 / Expert support", "text": "Two-year warranty and help from application specialists." }
+      {
+        "title": "01 / Reliable optics",
+        "text": "Hard-coated glass lenses built for years of daily use."
+      },
+      {
+        "title": "02 / Flexible setup",
+        "text": "Configured for any task, from classroom to research lab."
+      },
+      {
+        "title": "03 / Even illumination",
+        "text": "Dimmable LED lighting that stays cool and bright."
+      },
+      {
+        "title": "04 / Expert support",
+        "text": "Two-year warranty and help from application specialists."
+      }
     ],
     "productsTitle": "Our products",
     "productsText": "From entry-level student models to professional laboratory systems — everything you need for clear observation and analysis.",
@@ -97,14 +109,46 @@
     "readMore": "Read more"
   },
   "applications": [
-    { "id": "biology", "title": "Biology", "text": "Studying cells, tissues and the life processes of living organisms." },
-    { "id": "medicine", "title": "Medicine", "text": "Disease diagnostics, research and routine clinical analysis." },
-    { "id": "microbiology", "title": "Microbiology", "text": "Observing bacteria, fungi and protozoa; checking culture purity." },
-    { "id": "education", "title": "Education", "text": "Teaching pupils and students and running practical lab sessions." },
-    { "id": "kids", "title": "Kids", "text": "A safe first look at the micro-world and first steps in science." },
-    { "id": "chemistry", "title": "Chemistry", "text": "Examining substances, reactions and crystal structures." },
-    { "id": "pharma", "title": "Pharma", "text": "Quality control of medicines, raw materials and finished products." },
-    { "id": "ecology", "title": "Ecology", "text": "Monitoring water, soil and air and detecting contamination." }
+    {
+      "id": "biology",
+      "title": "Biology",
+      "text": "Studying cells, tissues and the life processes of living organisms."
+    },
+    {
+      "id": "medicine",
+      "title": "Medicine",
+      "text": "Disease diagnostics, research and routine clinical analysis."
+    },
+    {
+      "id": "microbiology",
+      "title": "Microbiology",
+      "text": "Observing bacteria, fungi and protozoa; checking culture purity."
+    },
+    {
+      "id": "education",
+      "title": "Education",
+      "text": "Teaching pupils and students and running practical lab sessions."
+    },
+    {
+      "id": "kids",
+      "title": "Kids",
+      "text": "A safe first look at the micro-world and first steps in science."
+    },
+    {
+      "id": "chemistry",
+      "title": "Chemistry",
+      "text": "Examining substances, reactions and crystal structures."
+    },
+    {
+      "id": "pharma",
+      "title": "Pharma",
+      "text": "Quality control of medicines, raw materials and finished products."
+    },
+    {
+      "id": "ecology",
+      "title": "Ecology",
+      "text": "Monitoring water, soil and air and detecting contamination."
+    }
   ],
   "quiz": {
     "title": "Find your microscope",
@@ -118,40 +162,91 @@
       {
         "q": "Who will use the microscope?",
         "a": [
-          { "label": "A child or beginner", "score": "digital" },
-          { "label": "School or university students", "score": "biological" },
-          { "label": "A professional laboratory", "score": "inverted" }
+          {
+            "label": "A child or beginner",
+            "score": "digital"
+          },
+          {
+            "label": "School or university students",
+            "score": "biological"
+          },
+          {
+            "label": "A professional laboratory",
+            "score": "inverted"
+          }
         ]
       },
       {
         "q": "What will you look at most often?",
         "a": [
-          { "label": "Thin slides: cells, blood, bacteria", "score": "biological" },
-          { "label": "Solid objects: insects, minerals, circuit boards", "score": "stereo" },
-          { "label": "Live cell cultures in flasks", "score": "inverted" },
-          { "label": "Fluorescently labelled samples", "score": "fluorescence" }
+          {
+            "label": "Thin slides: cells, blood, bacteria",
+            "score": "biological"
+          },
+          {
+            "label": "Solid objects: insects, minerals, circuit boards",
+            "score": "stereo"
+          },
+          {
+            "label": "Live cell cultures in flasks",
+            "score": "inverted"
+          },
+          {
+            "label": "Fluorescently labelled samples",
+            "score": "fluorescence"
+          }
         ]
       },
       {
         "q": "Do you need to capture images?",
         "a": [
-          { "label": "Yes, on a screen or computer", "score": "digital" },
-          { "label": "Sometimes — a camera port is enough", "score": "biological" },
-          { "label": "No, eyepieces are fine", "score": "stereo" }
+          {
+            "label": "Yes, on a screen or computer",
+            "score": "digital"
+          },
+          {
+            "label": "Sometimes — a camera port is enough",
+            "score": "biological"
+          },
+          {
+            "label": "No, eyepieces are fine",
+            "score": "stereo"
+          }
         ]
       }
     ]
   },
   "testimonials": [
-    { "quote": "Excellent image quality and very easy to use. My students genuinely enjoy their practical sessions now!", "name": "Claire M.", "role": "Biology teacher, secondary school in Lyon" },
-    { "quote": "We equipped our training lab with twelve B-50s. Two years in, not a single optical fault — and the service team answers the same day.", "name": "Dr. Tomas R.", "role": "Head of training laboratory, Brno" },
-    { "quote": "The S-15 stereo zoom is now our go-to for inspecting solder joints. Sharp from edge to edge, and the ring light is superb.", "name": "Ines V.", "role": "QA engineer, electronics manufacturer, Porto" }
+    {
+      "quote": "Excellent image quality and very easy to use. My students genuinely enjoy their practical sessions now!",
+      "name": "Claire M.",
+      "role": "Biology teacher, secondary school in Lyon"
+    },
+    {
+      "quote": "We equipped our training lab with twelve B-50s. Two years in, not a single optical fault — and the service team answers the same day.",
+      "name": "Dr. Tomas R.",
+      "role": "Head of training laboratory, Brno"
+    },
+    {
+      "quote": "The S-15 stereo zoom is now our go-to for inspecting solder joints. Sharp from edge to edge, and the ring light is superb.",
+      "name": "Ines V.",
+      "role": "QA engineer, electronics manufacturer, Porto"
+    }
   ],
   "testimonialsLabel": "Customer reviews",
   "clients": [
-    "Northfield University", "Helix Diagnostics", "Aster Pharma", "Lumen BioLabs",
-    "Rivergate Clinic", "Ecotest Lab", "Saint-Clair Academy", "Nanoform Institute",
-    "Verdant Agro", "Cellwise Research", "Meridian Hospital", "Quartz Materials"
+    "Northfield University",
+    "Helix Diagnostics",
+    "Aster Pharma",
+    "Lumen BioLabs",
+    "Rivergate Clinic",
+    "Ecotest Lab",
+    "Saint-Clair Academy",
+    "Nanoform Institute",
+    "Verdant Agro",
+    "Cellwise Research",
+    "Meridian Hospital",
+    "Quartz Materials"
   ],
   "product": {
     "rrp": "Retail price:",
@@ -172,7 +267,13 @@
     "decrease": "Decrease quantity",
     "increase": "Increase quantity",
     "certificate": "CE-marked · RoHS compliant · 2-year warranty",
-    "tabs": { "description": "Description", "specs": "Specifications", "documents": "Documents", "video": "Video", "gallery": "Gallery" },
+    "tabs": {
+      "description": "Description",
+      "specs": "Specifications",
+      "documents": "Documents",
+      "video": "Video",
+      "gallery": "Gallery"
+    },
     "usedFor": "Typical uses",
     "inBox": "In the box",
     "specsTitle": "Specifications",
@@ -211,28 +312,69 @@
     "promoTitle": "Our offers",
     "promoAll": "All offers",
     "promos": [
-      { "title": "Back to school: −15% on student microscopes", "text": "Equip a whole classroom with B-10 and S-20 models. Discount applies automatically to orders of 5+ units until 30 September.", "cta": "See student models", "href": "catalog/biological" },
-      { "title": "Free camera with every trinocular", "text": "Order a B-80 Trinocular Pro or F-700 and get a Biolab Cam 5 MP USB camera at no extra cost.", "cta": "See trinocular models", "href": "catalog/fluorescence" }
+      {
+        "title": "Back to school: −15% on student microscopes",
+        "text": "Equip a whole classroom with B-10 and S-20 models. Discount applies automatically to orders of 5+ units until 30 September.",
+        "cta": "See student models",
+        "href": "catalog/biological"
+      },
+      {
+        "title": "Free camera with every trinocular",
+        "text": "Order a B-80 Trinocular Pro or F-700 and get a Biolab Cam 5 MP USB camera at no extra cost.",
+        "cta": "See trinocular models",
+        "href": "catalog/fluorescence"
+      }
     ],
     "faqTitle": "Frequently asked questions",
     "helpTitle": "Not sure which ",
     "helpAccent": "microscope to choose?",
     "helpText": "Send us a request and our application specialists will help you pick the right model.",
-    "helpSubmit": "Send request"
+    "helpSubmit": "Send request",
+    "magUpTo": "Up to {n}×",
+    "magAbove": "{n}× and above",
+    "priceAny": "Any price",
+    "shown": "Showing {shown} of {count}"
   },
-  "optics": { "monocular": "Monocular", "binocular": "Binocular", "trinocular": "Trinocular", "digital": "Digital screen", "none": "—" },
+  "optics": {
+    "monocular": "Monocular",
+    "binocular": "Binocular",
+    "trinocular": "Trinocular",
+    "digital": "Digital screen",
+    "none": "—"
+  },
   "faq": [
-    { "q": "How do I choose a microscope?", "a": "Start with what you will observe. Thin, transparent slides (cells, blood, bacteria) need a biological microscope; solid objects such as insects, minerals or circuit boards need a stereo microscope; live cultures in flasks need an inverted model. Not sure? Take our one-minute quiz or send us a request — a specialist will reply within one business day." },
-    { "q": "Is there a warranty?", "a": "Yes. Every Biolab microscope comes with a 2-year warranty covering optics, mechanics and electronics, and LED illuminators are covered for 5 years. Service is handled by Biolab or our authorised partners across the EU." },
-    { "q": "Are you an online store only, or do you have a showroom?", "a": "We sell online with delivery across the EU, and you can also see and try our microscopes at authorised resellers. The “Where to buy” page lists partners with demo units near you." },
-    { "q": "How fast is delivery?", "a": "Models in stock ship within 1–2 business days. Delivery takes 2–5 business days within the EU and is free for orders over €300." }
+    {
+      "q": "How do I choose a microscope?",
+      "a": "Start with what you will observe. Thin, transparent slides (cells, blood, bacteria) need a biological microscope; solid objects such as insects, minerals or circuit boards need a stereo microscope; live cultures in flasks need an inverted model. Not sure? Take our one-minute quiz or send us a request — a specialist will reply within one business day."
+    },
+    {
+      "q": "Is there a warranty?",
+      "a": "Yes. Every Biolab microscope comes with a 2-year warranty covering optics, mechanics and electronics, and LED illuminators are covered for 5 years. Service is handled by Biolab or our authorised partners across the EU."
+    },
+    {
+      "q": "Are you an online store only, or do you have a showroom?",
+      "a": "We sell online with delivery across the EU, and you can also see and try our microscopes at authorised resellers. The “Where to buy” page lists partners with demo units near you."
+    },
+    {
+      "q": "How fast is delivery?",
+      "a": "Models in stock ship within 1–2 business days. Delivery takes 2–5 business days within the EU and is free for orders over €300."
+    }
   ],
   "category": {
     "otherTitle": "Other categories",
     "advantages": [
-      { "title": "Precision — optics trusted by specialists", "text": "A crisp image at every magnification, meeting the needs of science and medicine." },
-      { "title": "Accessibility — equipment for any task", "text": "From school models to professional systems: solutions for every budget and level." },
-      { "title": "Reliability — instruments that last", "text": "Durable materials, stable performance and support proven over years of use." }
+      {
+        "title": "Precision — optics trusted by specialists",
+        "text": "A crisp image at every magnification, meeting the needs of science and medicine."
+      },
+      {
+        "title": "Accessibility — equipment for any task",
+        "text": "From school models to professional systems: solutions for every budget and level."
+      },
+      {
+        "title": "Reliability — instruments that last",
+        "text": "Durable materials, stable performance and support proven over years of use."
+      }
     ]
   },
   "categories": {
@@ -306,12 +448,36 @@
     "partnersTitle": "Authorised resellers",
     "demoUnits": "Demo units available",
     "partners": [
-      { "name": "Labora Scientific", "city": "Lyon, France", "type": "Education & research" },
-      { "name": "OptiMed Supply", "city": "Brussels, Belgium", "type": "Clinical laboratories" },
-      { "name": "Kessler Labortechnik", "city": "Munich, Germany", "type": "Research & industry" },
-      { "name": "Aula Ciencia", "city": "Valencia, Spain", "type": "Schools & universities" },
-      { "name": "Microvista", "city": "Milan, Italy", "type": "Education & hobby" },
-      { "name": "Nordlab Instruments", "city": "Aarhus, Denmark", "type": "Research & biotech" }
+      {
+        "name": "Labora Scientific",
+        "city": "Lyon, France",
+        "type": "Education & research"
+      },
+      {
+        "name": "OptiMed Supply",
+        "city": "Brussels, Belgium",
+        "type": "Clinical laboratories"
+      },
+      {
+        "name": "Kessler Labortechnik",
+        "city": "Munich, Germany",
+        "type": "Research & industry"
+      },
+      {
+        "name": "Aula Ciencia",
+        "city": "Valencia, Spain",
+        "type": "Schools & universities"
+      },
+      {
+        "name": "Microvista",
+        "city": "Milan, Italy",
+        "type": "Education & hobby"
+      },
+      {
+        "name": "Nordlab Instruments",
+        "city": "Aarhus, Denmark",
+        "type": "Research & biotech"
+      }
     ]
   },
   "dealers": {
@@ -319,10 +485,22 @@
     "text": "We are expanding our network of authorised resellers across Europe. Join us and offer your customers reliable microscopes with strong margins and dependable support.",
     "benefitsTitle": "Why partner with Biolab",
     "benefits": [
-      { "title": "Dealer pricing", "text": "Tiered discounts from the first order and transparent recommended retail prices." },
-      { "title": "Demo units", "text": "Discounted demonstration microscopes for your showroom and trade fairs." },
-      { "title": "Marketing kit", "text": "Product photos, spec sheets and texts in 6 languages, ready to use." },
-      { "title": "Fast logistics", "text": "Stock in our EU warehouse, dispatch within 48 hours, drop-shipping available." }
+      {
+        "title": "Dealer pricing",
+        "text": "Tiered discounts from the first order and transparent recommended retail prices."
+      },
+      {
+        "title": "Demo units",
+        "text": "Discounted demonstration microscopes for your showroom and trade fairs."
+      },
+      {
+        "title": "Marketing kit",
+        "text": "Product photos, spec sheets and texts in 6 languages, ready to use."
+      },
+      {
+        "title": "Fast logistics",
+        "text": "Stock in our EU warehouse, dispatch within 48 hours, drop-shipping available."
+      }
     ],
     "formTitle": "Apply to become a dealer",
     "company": "Company",
@@ -355,7 +533,14 @@
     ],
     "documentsTitle": "Documents and guarantees",
     "documentsText": "We provide a complete set of documentation for every Biolab product. All equipment carries a warranty, and service support is available through our official partners.",
-    "documents": ["ISO 9001 certificate", "CE declaration", "RoHS compliance", "Warranty terms", "Service network", "Calibration report"]
+    "documents": [
+      "ISO 9001 certificate",
+      "CE declaration",
+      "RoHS compliance",
+      "Warranty terms",
+      "Service network",
+      "Calibration report"
+    ]
   },
   "cart": {
     "title1": "Complete your ",
@@ -385,17 +570,69 @@
     "mayNeed": "You may also need",
     "partnersTitle": "Explore our partners' products",
     "partners": [
-      { "name": "Labora Scientific", "text": "Lab glassware and consumables for schools" },
-      { "name": "Kessler Labortechnik", "text": "Centrifuges and incubators for research labs" },
-      { "name": "Microvista", "text": "Prepared slide sets and staining kits" },
-      { "name": "Nordlab Instruments", "text": "Microscope cameras and imaging software" }
+      {
+        "name": "Labora Scientific",
+        "text": "Lab glassware and consumables for schools"
+      },
+      {
+        "name": "Kessler Labortechnik",
+        "text": "Centrifuges and incubators for research labs"
+      },
+      {
+        "name": "Microvista",
+        "text": "Prepared slide sets and staining kits"
+      },
+      {
+        "name": "Nordlab Instruments",
+        "text": "Microscope cameras and imaging software"
+      }
     ]
   },
   "news": [
-    { "slug": "super-resolution-record", "title": "A new record in optical microscopy", "excerpt": "Researchers have demonstrated a light microscope able to resolve structures smaller than 10 nanometres.", "date": "2026-11-18", "body": ["A team of European researchers has demonstrated a light-microscopy technique that resolves structures smaller than 10 nanometres — a scale previously reserved for electron microscopes.", "The method combines expansion microscopy with structured illumination, making it possible to study proteins and viruses in near-native conditions.", "For teaching and routine labs nothing changes overnight, but the work shows how much headroom optical microscopy still has."] },
-    { "slug": "digital-microscopes-classrooms", "title": "Digital microscopes go mainstream in classrooms", "excerpt": "Universities across Europe are adopting microscopes that stream straight to tablets and laptops.", "date": "2026-10-29", "body": ["Several universities across Europe have started rolling out digital microscopes that connect to tablets and laptops, so a whole group can see the same image in real time.", "Teachers report that students ask more questions when they can annotate and save what they see.", "Our D-1 and D-2 models were designed with exactly this classroom workflow in mind."] },
-    { "slug": "inverted-microscopes-pharma", "title": "Inverted microscopes in pharma", "excerpt": "Pharmaceutical companies are moving to a new generation of inverted microscopes for cell-culture QC.", "date": "2026-10-07", "body": ["Pharmaceutical manufacturers are switching to a new generation of inverted microscopes for quality control of cell cultures and biologics development.", "Brighter LED phase contrast and better ergonomics mean shorter inspection times and fewer contamination risks.", "The Biolab I-300 brings these features to smaller labs at an accessible price."] },
-    { "slug": "portable-field-microscopes", "title": "Portable microscopes for field research", "excerpt": "Compact microscopes weighing under 1 kg are being tested for on-site water and soil analysis.", "date": "2026-09-16", "body": ["Compact microscopes weighing less than a kilogram are being tested by environmental teams for on-site analysis of water and soil samples.", "Battery-powered LED lighting and robust housings make them practical for expeditions and school field trips alike.", "Portability is one of the directions we are exploring for future Biolab models."] }
+    {
+      "slug": "super-resolution-record",
+      "title": "A new record in optical microscopy",
+      "excerpt": "Researchers have demonstrated a light microscope able to resolve structures smaller than 10 nanometres.",
+      "date": "2026-11-18",
+      "body": [
+        "A team of European researchers has demonstrated a light-microscopy technique that resolves structures smaller than 10 nanometres — a scale previously reserved for electron microscopes.",
+        "The method combines expansion microscopy with structured illumination, making it possible to study proteins and viruses in near-native conditions.",
+        "For teaching and routine labs nothing changes overnight, but the work shows how much headroom optical microscopy still has."
+      ]
+    },
+    {
+      "slug": "digital-microscopes-classrooms",
+      "title": "Digital microscopes go mainstream in classrooms",
+      "excerpt": "Universities across Europe are adopting microscopes that stream straight to tablets and laptops.",
+      "date": "2026-10-29",
+      "body": [
+        "Several universities across Europe have started rolling out digital microscopes that connect to tablets and laptops, so a whole group can see the same image in real time.",
+        "Teachers report that students ask more questions when they can annotate and save what they see.",
+        "Our D-1 and D-2 models were designed with exactly this classroom workflow in mind."
+      ]
+    },
+    {
+      "slug": "inverted-microscopes-pharma",
+      "title": "Inverted microscopes in pharma",
+      "excerpt": "Pharmaceutical companies are moving to a new generation of inverted microscopes for cell-culture QC.",
+      "date": "2026-10-07",
+      "body": [
+        "Pharmaceutical manufacturers are switching to a new generation of inverted microscopes for quality control of cell cultures and biologics development.",
+        "Brighter LED phase contrast and better ergonomics mean shorter inspection times and fewer contamination risks.",
+        "The Biolab I-300 brings these features to smaller labs at an accessible price."
+      ]
+    },
+    {
+      "slug": "portable-field-microscopes",
+      "title": "Portable microscopes for field research",
+      "excerpt": "Compact microscopes weighing under 1 kg are being tested for on-site water and soil analysis.",
+      "date": "2026-09-16",
+      "body": [
+        "Compact microscopes weighing less than a kilogram are being tested by environmental teams for on-site analysis of water and soil samples.",
+        "Battery-powered LED lighting and robust housings make them practical for expeditions and school field trips alike.",
+        "Portability is one of the directions we are exploring for future Biolab models."
+      ]
+    }
   ],
   "footer": {
     "copyright": "© {year} Biolab.",

@@ -15,8 +15,11 @@ interface Props {
   dealer?: boolean;
   id?: string;
   class?: string;
+  /** Override image placement classes */
+  imageClass?: string;
+  imageSizes?: string;
 }
-const { lang, image = defaultImg, dealer = false, id = 'contact', class: cls } = Astro.props;
+const { lang, image = defaultImg, dealer = false, id = 'contact', class: cls, imageClass, imageSizes } = Astro.props;
 const t = useTranslations(lang);
 const title = Astro.props.title ?? t.contact.title;
 const accent = Astro.props.accent ?? t.contact.accent;
@@ -68,6 +71,6 @@ const fields = dealer
         <p class="hidden rounded-xl bg-white p-4 text-base text-deep-green" role="status" data-success>{t.contact.success}</p>
       </form>
     </div>
-    <Image src={image} alt="" widths={[360, 720, 900]} sizes="(min-width: 768px) 447px, 340px" class="pointer-events-none relative mx-auto -mb-6 mt-4 w-[306px] max-w-full md:absolute md:right-[59px] md:top-[41px] md:m-0 md:w-[447px] max-lg:md:w-[340px]" />
+    <Image src={image} alt="" widths={[360, 720, 900, 1400]} sizes={imageSizes ?? '(min-width: 768px) 447px, 340px'} class={imageClass ?? 'pointer-events-none relative mx-auto -mb-6 mt-4 w-[306px] max-w-full md:absolute md:right-[59px] md:top-[41px] md:m-0 md:w-[447px] max-lg:md:w-[340px]'} />
   </div>
 </section>

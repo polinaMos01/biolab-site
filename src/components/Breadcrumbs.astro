@@ -17,14 +17,14 @@ const ld = {
 ---
 
 <nav aria-label={t.nav.breadcrumbs} class="container-site pt-2 lg:pt-[45px]">
-  <ol class="flex flex-wrap items-center gap-x-[9px] gap-y-1 text-sm md:text-base">
+  <ol class="flex flex-wrap items-center gap-x-[9px] gap-y-1 text-lg md:text-xl">
     {items.map((it, i) => (
       <li class="flex items-center gap-[9px]">
         {i > 0 && (
-          <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" class="shrink-0 text-[#a8a8a8]"><path d="M6.5 0C6.9 3.6 9.4 6.1 13 6.5 9.4 6.9 6.9 9.4 6.5 13 6.1 9.4 3.6 6.9 0 6.5 3.6 6.1 6.1 3.6 6.5 0Z" fill="currentColor" /></svg>
+          <span aria-hidden="true" class="text-[#8c8c8c]">✦</span>
         )}
         {it.href ? (
-          <a href={it.href} class="font-light text-placeholder hover:text-brand-blue">{it.label}</a>
+          <a href={it.href} class="font-light text-[#8c8c8c] hover:text-brand-blue">{it.label}</a>
         ) : (
           <span aria-current="page" class="text-ink">{it.label}</span>
         )}

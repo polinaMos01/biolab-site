@@ -1,0 +1,35 @@
+---
+import ArrowDark from '../assets/icons/faq-arrow.svg';
+import ArrowLight from '../assets/icons/faq-arrow-open.svg';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props { lang: Lang; items?: { q: string; a: string }[]; title?: string; class?: string }
+const { lang, class: cls } = Astro.props;
+const t = useTranslations(lang);
+const items = Astro.props.items ?? t.faq;
+const title = Astro.props.title ?? t.catalog.faqTitle;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
+---
+
+<section class:list={['container-site', cls]} aria-labelledby="faq-title">
+  <h2 id="faq-title" class="h-section">{title}</h2>
+  <div class="mt-9 flex flex-col gap-6 md:mt-[56px]">
+    {items.map((it, i) => (
+      <details class="group rounded-2xl border border-[#9f9fff] bg-white px-[30px] pb-[26px] pt-[26px] shadow-[0_1px_2px_rgba(25,33,61,0.06)] transition-shadow open:pb-10 open:shadow-[0_0_17.8px_rgba(0,0,0,0.1),0_5px_15px_rgba(25,33,61,0.06)] md:px-8" open={i === 0}>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+          <h3 class="flex-1 font-display text-xl font-bold leading-tight text-black md:text-[28px] md:leading-normal">{it.q}</h3>
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[rgba(202,202,202,0.2)] backdrop-blur-md group-open:bg-gradient-to-b group-open:from-mid-green group-open:to-lime md:size-[72px]" aria-hidden="true">
+            <ArrowDark width={54} height={54} class="size-6 rotate-90 group-open:hidden md:size-[54px]" />
+            <ArrowLight width={54} height={54} class="hidden size-6 -rotate-90 group-open:block md:size-[54px]" />
+          </span>
+        </summary>
+        <p class="mt-4 font-body text-base leading-normal text-[#151515] md:text-xl md:leading-[1.5]">{it.a}</p>
+      </details>
+    ))}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</section>

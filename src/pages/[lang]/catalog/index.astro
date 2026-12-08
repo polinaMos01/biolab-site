@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CatalogBrowser from '../../../components/CatalogBrowser.astro';
+import ContactSection from '../../../components/ContactSection.astro';
+import PromoSlider from '../../../components/PromoSlider.astro';
+import Faq from '../../../components/Faq.astro';
+import helpImage from '../../../assets/img/help-microscope.png';
+import { langStaticPaths, url, useTranslations, type Lang } from '../../../i18n';
+import { products, categoryOrder } from '../../../data/products';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+// Catalog order: by category, then price
+const ordered = [...products].sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category) || a.price - b.price);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: ordered.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(url(lang, `product/${p.slug}`), Astro.site).href, name: p.name })),
+};
+---
+
+<BaseLayout lang={lang} title={t.meta.catalogTitle} description={t.meta.catalogDescription}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Breadcrumbs lang={lang} items={[{ label: t.nav.home, href: url(lang) }, { label: t.nav.catalog }]} />
+
+  <section class="container-site mt-[42px] lg:mt-[124px]" aria-labelledby="catalog-title">
+    <h1 id="catalog-title" class="text-title-gradient w-fit font-display text-[36px] uppercase leading-[1.05] md:bg-none md:text-ink md:text-4xl md:leading-normal">{t.catalog.title}</h1>
+    <p class="mt-5 max-w-[658px] text-base leading-[1.25] text-ink md:mt-4 md:text-xl md:leading-[1.3]">{t.catalog.text}</p>
+  </section>
+
+  <div class="container-site mt-[34px] lg:mt-[80px]">
+    <CatalogBrowser lang={lang} products={ordered} />
+  </div>
+
+  <ContactSection
+    lang={lang}
+    id="help"
+    class="mt-[90px] lg:mt-[226px]"
+    title={t.catalog.helpTitle}
+    accent={t.catalog.helpAccent}
+    text={t.catalog.helpText}
+    submit={t.catalog.helpSubmit}
+    image={helpImage}
+    imageSizes="(min-width: 1024px) 813px, 100vw"
+    imageClass="pointer-events-none relative -mx-[18px] -mb-2 mt-2 w-[calc(100%+36px)] max-w-none lg:absolute lg:left-[460px] lg:top-[-51px] lg:m-0 lg:w-[813px]"
+  />
+
+  <PromoSlider lang={lang} class="mt-[90px] lg:mt-[175px]" />
+
+  <Faq lang={lang} class="mt-[90px] lg:mt-[210px]" />
+</BaseLayout>

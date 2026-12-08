@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Carousel from './Carousel.astro';
+import promo1 from '../assets/img/promo-lab.jpg';
+import promo2 from '../assets/img/news-2.jpg';
+import { url, useTranslations, type Lang } from '../i18n';
+
+interface Props { lang: Lang; class?: string }
+const { lang, class: cls } = Astro.props;
+const t = useTranslations(lang);
+const images = [promo1, promo2];
+---
+
+<section class:list={['container-site', cls]} aria-labelledby="promo-title">
+  <h2 id="promo-title" class="h-section">{t.catalog.promoTitle}</h2>
+  <Carousel lang={lang} label={t.catalog.promoTitle} class="mt-9 md:mt-[66px]" trackClass="gap-5">
+    {t.catalog.promos.map((p, i) => (
+      <article class="relative isolate flex h-[508px] w-full shrink-0 snap-start flex-col overflow-hidden rounded-[29px] px-[17px] pb-6 pt-[30px] md:h-[296px] md:pl-[684px] md:pr-[54px] md:pt-[38px] md:pb-0" aria-roledescription="slide" aria-label={`${i + 1} / ${t.catalog.promos.length}`}>
+        <Image src={images[i % images.length]} alt="" widths={[400, 800, 1200]} sizes="(min-width: 1024px) 1160px, 100vw" class="absolute inset-0 -z-10 size-full object-cover" />
+        <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#599e2e] from-35% to-[#599e2e]/0 to-90% md:bg-gradient-to-r md:from-[rgba(0,136,54,0)] md:from-[40.5%] md:to-[#599e2e] md:to-100%" aria-hidden="true"></div>
+        <h3 class="font-display text-[28px] font-bold uppercase leading-[1.15] text-white md:text-[32px] md:leading-[1.2]">{p.title}</h3>
+        <p class="mt-6 font-body text-base leading-[1.1] text-white/80 md:mt-[18px]">{p.text}</p>
+        <a href={url(lang, p.href)} class="mt-8 flex h-11 w-full items-center justify-center rounded-pill bg-brand-blue px-[19px] text-base text-white transition hover:brightness-110 md:mt-6 md:w-fit md:min-w-[177px]">{p.cta}</a>
+      </article>
+    ))}
+  </Carousel>
+</section>

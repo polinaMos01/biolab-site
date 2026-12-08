@@ -1,0 +1,210 @@
+---
+import Chevron from '../assets/icons/chevron.svg';
+import ProductCard from './ProductCard.astro';
+import { fmt, useTranslations, type Lang } from '../i18n';
+import { categoryOrder, type Product } from '../data/products';
+
+interface Props {
+  lang: Lang;
+  products: Product[];
+  /** Show the microscope-type filter group (hidden on category pages) */
+  typeFilter?: boolean;
+  pageSize?: number;
+}
+const { lang, products, typeFilter = true, pageSize = 9 } = Astro.props;
+const t = useTranslations(lang);
+
+const presentApps = new Set(products.flatMap((p) => p.applications));
+const apps = t.applications.filter((a) => presentApps.has(a.id as never));
+const presentCats = new Set(products.map((p) => p.category));
+const cats = categoryOrder.filter((c) => presentCats.has(c));
+const presentOptics = new Set(products.map((p) => p.optics));
+const optics = (['monocular', 'binocular', 'trinocular', 'digital'] as const).filter((o) => presentOptics.has(o));
+const mags = [
+  { value: 'lte:100', label: fmt(t.catalog.magUpTo, { n: 100 }) },
+  { value: 'lte:400', label: fmt(t.catalog.magUpTo, { n: 400 }) },
+  { value: 'gte:1000', label: fmt(t.catalog.magAbove, { n: 1000 }) },
+];
+const groups = [
+  { key: 'application', title: t.catalog.application, open: true, options: apps.map((a) => ({ value: a.id, label: a.title })) },
+  ...(typeFilter && cats.length > 1 ? [{ key: 'category', title: t.catalog.category, open: false, options: cats.map((c) => ({ value: c, label: t.categories[c].name })) }] : []),
+  ...(optics.length > 1 ? [{ key: 'optics', title: t.catalog.optics, open: false, options: optics.map((o) => ({ value: o, label: t.optics[o] })) }] : []),
+  { key: 'mag', title: t.catalog.magnification, open: false, options: mags },
+];
+const maxPrice = Math.max(...products.map((p) => p.price));
+const summary = 'flex cursor-pointer list-none items-center justify-between gap-3 py-1 font-display text-base font-bold text-black [&::-webkit-details-marker]:hidden';
+---
+
+<div class="lg:grid lg:grid-cols-[275px_1fr] lg:items-start lg:gap-5" data-catalog data-page-size={pageSize} data-shown-tpl={t.catalog.shown}>
+  <button type="button" class="mb-[34px] flex h-11 w-full items-center justify-center rounded-pill border border-brand-blue font-display text-xl font-bold uppercase text-accent-green lg:hidden" data-filters-open aria-controls="filters" aria-expanded="false">{t.catalog.openFilters}</button>
+
+  <aside id="filters" class="fixed inset-0 z-[60] hidden overflow-y-auto bg-white p-2.5 lg:static lg:z-auto lg:block lg:overflow-visible lg:bg-transparent lg:p-0" data-filters aria-label={t.catalog.filters}>
+    <form class="rounded-card bg-surface px-[17px] pb-6 pt-[30px]" data-filter-form>
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-xl font-bold uppercase text-accent-green">{t.catalog.filters}</h2>
+        <button type="button" class="grid size-10 place-items-center rounded-full text-2xl leading-none hover:bg-black/5 lg:hidden" data-filters-close aria-label={t.catalog.closeFilters}>×</button>
+      </div>
+      <div class="mt-[30px] flex flex-col gap-[18px]">
+        {groups.map((g) => (
+          <details class="group/d" open={g.open}>
+            <summary class={summary}>
+              {g.title}
+              <Chevron width={12} height={24} aria-hidden="true" class="mr-1.5 rotate-90 transition-transform group-open/d:-rotate-90" />
+            </summary>
+            <fieldset class="mt-3 flex flex-col gap-[11px]">
+              <legend class="sr-only">{g.title}</legend>
+              {g.options.map((o) => (
+                <label class="flex cursor-pointer items-center gap-2.5 text-[15px] leading-tight text-black">
+                  <input type="checkbox" name={g.key} value={o.value} class="size-4 shrink-0 cursor-pointer appearance-none rounded-[4px] border border-[#171717] bg-white checked:border-brand-blue checked:bg-brand-blue checked:[background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><path d=%22M4 8.5l2.5 2.5L12 5.5%22 stroke=%22white%22 stroke-width=%222%22 fill=%22none%22/></svg>')]" />
+                  {o.label}
+                </label>
+              ))}
+            </fieldset>
+          </details>
+        ))}
+        <details class="group/d">
+          <summary class={summary}>
+            {t.catalog.price}
+            <Chevron width={12} height={24} aria-hidden="true" class="mr-1.5 rotate-90 transition-transform group-open/d:-rotate-90" />
+          </summary>
+          <div class="mt-3 grid grid-cols-2 gap-2.5">
+            <label class="flex flex-col gap-1 text-xs text-ink-muted">{t.catalog.priceFrom}
+              <input type="number" name="priceMin" min="0" max={maxPrice} step="10" inputmode="numeric" placeholder="0" class="h-10 rounded-lg border border-[#d9d9d9] bg-white px-3 text-[15px] text-black" />
+            </label>
+            <label class="flex flex-col gap-1 text-xs text-ink-muted">{t.catalog.priceTo}
+              <input type="number" name="priceMax" min="0" max={maxPrice} step="10" inputmode="numeric" placeholder={String(maxPrice)} class="h-10 rounded-lg border border-[#d9d9d9] bg-white px-3 text-[15px] text-black" />
+            </label>
+          </div>
+        </details>
+      </div>
+      <button type="submit" class="bg-brand-gradient mt-[45px] flex h-11 w-full items-center justify-center rounded-pill text-base text-white transition hover:brightness-110">{t.catalog.apply}</button>
+      <button type="reset" class="mx-auto mt-[22px] block text-base text-black hover:text-brand-blue">{t.catalog.reset}</button>
+    </form>
+  </aside>
+
+  <div>
+    <p class="sr-only" aria-live="polite" data-count></p>
+    <ul class="grid grid-cols-2 gap-x-5 gap-y-5 md:grid-cols-3 lg:gap-y-10" data-grid>
+      {products.map((p, i) => (
+        <li
+          data-item
+          data-category={p.category}
+          data-optics={p.optics}
+          data-mag={p.maxMag}
+          data-price={p.price}
+          data-apps={p.applications.join(' ')}
+          data-text={`${p.name} ${p.short[lang]} ${t.categories[p.category].name}`.toLowerCase()}
+          class:list={[i >= pageSize && 'hidden']}
+        >
+          <ProductCard lang={lang} product={p} variant="oneclick" eager={i < 3} />
+        </li>
+      ))}
+    </ul>
+    <p class="hidden rounded-card bg-surface p-8 text-center text-lg text-ink" data-empty>{t.catalog.empty}</p>
+    <button type="button" class:list={['mx-auto mt-[34px] flex h-11 w-full items-center justify-center rounded-pill bg-brand-blue text-base text-white transition hover:brightness-110 md:w-[274px] lg:mt-10', products.length <= pageSize && 'hidden']} data-show-more>{t.catalog.showMore}</button>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-catalog]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-filter-form]')!;
+    const panel = root.querySelector<HTMLElement>('[data-filters]')!;
+    const openBtn = root.querySelector<HTMLButtonElement>('[data-filters-open]')!;
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-item]'));
+    const more = root.querySelector<HTMLButtonElement>('[data-show-more]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const isMobile = () => !window.matchMedia('(min-width: 64rem)').matches;
+    // 3 rows: 3 columns on desktop, 2 on mobile
+    const pageSize = isMobile() ? Math.round(((Number(root.dataset.pageSize) || 9) * 2) / 3) : Number(root.dataset.pageSize) || 9;
+    let limit = pageSize;
+    let query = '';
+
+    const values = (name: string) => Array.from(form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)).map((i) => i.value);
+    const num = (name: string) => {
+      const v = (form.elements.namedItem(name) as HTMLInputElement | null)?.value;
+      return v === '' || v == null ? null : Number(v);
+    };
+
+    function matches(el: HTMLElement) {
+      const d = el.dataset;
+      const apps = values('application');
+      if (apps.length && !apps.some((a) => d.apps!.split(' ').includes(a))) return false;
+      const cats = values('category');
+      if (cats.length && !cats.includes(d.category!)) return false;
+      const opt = values('optics');
+      if (opt.length && !opt.includes(d.optics!)) return false;
+      const mags = values('mag');
+      const m = Number(d.mag);
+      if (mags.length && !mags.some((v) => { const [op, n] = v.split(':'); return op === 'lte' ? m <= +n : m >= +n; })) return false;
+      const price = Number(d.price);
+      const min = num('priceMin'); const max = num('priceMax');
+      if (min != null && price < min) return false;
+      if (max != null && price > max) return false;
+      if (query && !query.split(/\s+/).every((w) => d.text!.includes(w))) return false;
+      return true;
+    }
+
+    function render() {
+      const matched = items.filter(matches);
+      items.forEach((el) => el.classList.add('hidden'));
+      matched.slice(0, limit).forEach((el) => el.classList.remove('hidden'));
+      more.classList.toggle('hidden', matched.length <= limit);
+      empty.classList.toggle('hidden', matched.length > 0);
+      count.textContent = (root!.dataset.shownTpl ?? '').replace('{shown}', String(Math.min(limit, matched.length))).replace('{count}', String(matched.length));
+    }
+
+    function syncUrl() {
+      const params = new URLSearchParams();
+      for (const [k, v] of new FormData(form)) if (v !== '') params.append(k, String(v));
+      if (query) params.set('q', query);
+      const qs = params.toString();
+      history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+    }
+
+    function setOpen(open: boolean) {
+      panel.classList.toggle('hidden', !open);
+      openBtn.setAttribute('aria-expanded', String(open));
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) panel.querySelector<HTMLElement>('summary')?.focus();
+      else openBtn.focus();
+    }
+    // Initial state from URL (?application=…&category=…&q=…)
+    const params = new URLSearchParams(location.search);
+    params.forEach((v, k) => {
+      if (k === 'q') { query = v.trim().toLowerCase(); return; }
+      const input = form.querySelector<HTMLInputElement>(`input[name="${k}"][value="${CSS.escape(v)}"]`) ?? form.querySelector<HTMLInputElement>(`input[name="${k}"]:not([type=checkbox])`);
+      if (!input) return;
+      if (input.type === 'checkbox') { input.checked = true; input.closest('details')?.setAttribute('open', ''); }
+      else input.value = v;
+    });
+    const searchInput = document.querySelector<HTMLInputElement>('[data-search-input]');
+    if (query && searchInput) searchInput.value = query;
+    render();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      limit = pageSize;
+      render();
+      syncUrl();
+      if (isMobile()) setOpen(false);
+    });
+    form.addEventListener('reset', () => {
+      setTimeout(() => { query = ''; limit = pageSize; render(); syncUrl(); });
+    });
+    more.addEventListener('click', () => {
+      const firstNew = items.filter(matches)[limit];
+      limit += pageSize;
+      render();
+      firstNew?.querySelector<HTMLElement>('a[href]:not([tabindex="-1"])')?.focus();
+    });
+    openBtn.addEventListener('click', () => setOpen(true));
+    root.querySelector('[data-filters-close]')?.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isMobile() && !panel.classList.contains('hidden')) setOpen(false); });
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', (m) => {
+      if (m.matches) { panel.classList.remove('hidden'); document.documentElement.style.overflow = ''; }
+      else panel.classList.add('hidden');
+    });
+  }
+</script>
