@@ -106,7 +106,7 @@ const h3 = 'font-display text-xl font-bold text-black';
       <div class="order-3 mt-6 px-3 lg:order-none lg:mt-[-4px] lg:pl-[18px] lg:pr-0">
         <div class="flex items-center gap-4">
           <p class="flex-1 text-sm text-black lg:text-base">{t.product.sku}: {p.sku}</p>
-          <a href="#reviews" class="text-sm text-accent-green underline underline-offset-4 hover:text-deep-green lg:text-base">{fmt(t.product.reviews, { count: p.reviews.length })}</a>
+          <a href="#reviews" class="text-sm text-[#00762f] underline underline-offset-4 hover:text-brand-blue lg:text-base">{fmt(t.product.reviews, { count: p.reviews.length })}</a>
           <button type="button" class="hidden size-[26px] place-items-center text-brand-blue hover:opacity-70 lg:ml-[13px] lg:grid" data-print aria-label={t.product.print}><PrintIcon width={26} height={26} aria-hidden="true" /></button>
           <a href={docs[0].href} download class="hidden size-[26px] place-items-center hover:opacity-70 lg:grid" aria-label={t.product.download}><DownloadIcon width={18} height={22} aria-hidden="true" /></a>
         </div>
@@ -148,7 +148,7 @@ const h3 = 'font-display text-xl font-bold text-black';
 
         <div class="mt-6 flex gap-3 sm:gap-5 lg:mt-[22px]">
           <button type="button" class="bg-brand-gradient flex h-11 flex-1 items-center justify-center whitespace-nowrap rounded-pill px-3 text-[15px] text-white hover:brightness-110 sm:text-base lg:w-[177px] lg:flex-none" data-buy-one-click={p.slug} data-name={p.name}>{t.product.buyOneClick}</button>
-          <button type="button" class="flex h-11 flex-1 items-center justify-center gap-2.5 whitespace-nowrap rounded-pill bg-[#eeebeb] px-3 text-[15px] sm:text-base text-brand-blue hover:bg-[#e4e0e0] lg:w-[176px] lg:flex-none" data-add-to-cart={p.slug} data-qty-from="#qty" data-added-label={t.product.added}>
+          <button type="button" class="flex h-11 flex-1 items-center justify-center gap-2.5 whitespace-nowrap rounded-pill bg-[#eeebeb] px-3 text-[15px] sm:text-base text-[#1f6896] hover:bg-[#e4e0e0] lg:w-[176px] lg:flex-none" data-add-to-cart={p.slug} data-qty-from="#qty" data-added-label={t.product.added}>
             <span data-label>{t.product.addToCart}</span><CartSolid width={24} height={24} aria-hidden="true" />
           </button>
         </div>
@@ -219,7 +219,7 @@ const h3 = 'font-display text-xl font-bold text-black';
         <h2 id="video-title" class={h3}>{t.product.videoTitle}</h2>
         <figure class="mt-[37px]">
           <button type="button" class="group relative block aspect-[862/485] w-full overflow-hidden rounded-[24px] bg-black" data-video aria-describedby="video-note">
-            <Image src={videoPoster} alt={fmt(t.product.videoCaption, { name: p.name })} widths={[400, 860, 1300]} sizes="(min-width: 1024px) 862px, 100vw" class="size-full object-cover opacity-90 transition group-hover:opacity-100" />
+            <Image src={videoPoster} alt="" widths={[400, 860, 1300]} sizes="(min-width: 1024px) 862px, 100vw" class="size-full object-cover opacity-90 transition group-hover:opacity-100" />
             <span class="absolute inset-x-0 bottom-0 bg-white/70 px-4 py-3 text-center font-display text-lg text-[#1aa3d9] backdrop-blur-sm lg:py-5 lg:text-[28px]">{fmt(t.product.videoCaption, { name: p.name })}</span>
             <span class="absolute left-1/2 top-[40%] grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-lg bg-[#00a1e7] transition group-hover:scale-110"><PlayIcon width={24} height={24} aria-hidden="true" /></span>
           </button>
@@ -233,7 +233,7 @@ const h3 = 'font-display text-xl font-bold text-black';
           {gallery.map((g, i) => (
             <li class:list={[i === 2 && 'hidden md:block']}>
               <figure>
-                <Image src={g} alt={fmt(t.product.galleryCaptions[i], { name: p.name })} widths={[300, 560]} sizes="(min-width: 768px) 275px, 50vw" class="aspect-[275/185] w-full rounded-[24px] object-cover" />
+                <Image src={g} alt="" widths={[300, 560]} sizes="(min-width: 768px) 275px, 50vw" class="aspect-[275/185] w-full rounded-[24px] object-cover" />
                 <figcaption class="mt-[18px] font-body text-[13px] leading-[1.15] text-black">{fmt(t.product.galleryCaptions[i], { name: p.name })}</figcaption>
               </figure>
             </li>
@@ -261,7 +261,7 @@ const h3 = 'font-display text-xl font-bold text-black';
     <Carousel lang={lang} label={t.product.reviewsTitle} class="mt-9 md:mt-[36px]" trackClass="gap-5">
       {p.reviews.map((r) => (
         <article class="flex w-full shrink-0 snap-start flex-col rounded-[24px] bg-surface px-[25px] pb-8 pt-7 md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] lg:min-h-[230px]">
-          <header class="flex items-center justify-between gap-3 font-display text-base font-bold text-accent-green">
+          <header class="flex items-center justify-between gap-3 font-display text-base font-bold text-[#00762f]">
             <h3>{r.name}</h3>
             <time datetime={r.date} class="font-normal">{formatDate(lang, r.date)}</time>
           </header>

@@ -18,16 +18,16 @@
   --color-ink: #3a3a3a;
   --color-ink-muted: #706868;
   --color-placeholder: #c0bfbf;
-  --color-brand-blue: #2a81b8;
+  --color-brand-blue: #2474a6; /* Figma #2a81b8, darkened for WCAG AA text contrast */
   --color-brand-green: #74ae28;
-  --color-accent-green: #6eab29;
+  --color-accent-green: #5e9622; /* Figma #6eab29, darkened for 3:1 large-text contrast */
   --color-deep-green: #008836;
   --color-mid-green: #599e2e;
   --color-lime: #95c11f;
   --color-surface: #f7f6f6;
   --color-surface-2: #f7f7f7;
-  --color-author: #737b9e;
-  --color-date: #cdb9b9;
+  --color-author: #5f6687; /* Figma #737b9e, darkened for contrast */
+  --color-date: #7d6a6a; /* Figma #cdb9b9, darkened for contrast */
   --color-line: #362d49;
   --color-hero-stripe: #dceaf3;
 

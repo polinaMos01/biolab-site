@@ -21,10 +21,10 @@ const ld = {
     {items.map((it, i) => (
       <li class="flex items-center gap-[9px]">
         {i > 0 && (
-          <span aria-hidden="true" class="text-[#8c8c8c]">✦</span>
+          <span aria-hidden="true" class="text-[#767676]">✦</span>
         )}
         {it.href ? (
-          <a href={it.href} class="font-light text-[#8c8c8c] hover:text-brand-blue">{it.label}</a>
+          <a href={it.href} class="font-light text-[#767676] hover:text-brand-blue">{it.label}</a>
         ) : (
           <span aria-current="page" class="text-ink">{it.label}</span>
         )}

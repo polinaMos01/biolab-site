@@ -33,7 +33,7 @@ const suggestions = featuredProducts().concat(products.filter((p) => p.category 
 const strings = { remove: c.remove, items: c.items, kg: lang === 'fr' ? 'kg' : 'kg', promoOk: c.promoOk, promoBad: c.promoBad, decrease: t.product.decrease, increase: t.product.increase, qty: t.product.qty };
 const field = 'h-11 w-full rounded-pill border border-white bg-transparent px-[21px] text-base text-white placeholder:text-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[invalid]:border-[#ffd2d2]';
 const partnerStyles = [
-  { color: '#4bb543', font: 'italic tracking-[0.18em]' },
+  { color: '#3d8a35', font: 'italic tracking-[0.18em]' },
   null,
   { color: '#3a3a3a', font: 'tracking-wide' },
   { color: '#2a9d8f', font: 'tracking-tight' },
@@ -81,7 +81,7 @@ const partnerStyles = [
           <input id="co-vat" name="vat" autocomplete="off" placeholder={c.vatId} class={field} />
 
           <div class="mt-[9px] flex h-11 items-center rounded-pill bg-brand-blue pl-[21px] pr-[3px]">
-            <label for="co-promo" class="flex-1 text-base text-white/40">{c.promo}</label>
+            <label for="co-promo" class="flex-1 text-base text-white">{c.promo}</label>
             <input id="co-promo" name="promo" autocomplete="off" placeholder="AUTUMN10" aria-describedby="promo-status" class="h-[37px] w-[141px] rounded-pill bg-white px-3 text-center text-base uppercase text-brand-blue placeholder:normal-case placeholder:text-[#b5b5b5]" data-promo />
           </div>
           <p id="promo-status" class="min-h-5 px-2 text-xs" role="status" data-promo-status>{c.promoHint}</p>
