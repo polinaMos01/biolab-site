@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CategoryTile from '../../components/CategoryTile.astro';
+import Clients from '../../components/Clients.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import WhereToBuy from '../../components/WhereToBuy.astro';
+import Carousel from '../../components/Carousel.astro';
+import Waves from '../../assets/icons/category-waves.svg';
+import heroImg from '../../assets/img/about-hero.png';
+import bacteria from '../../assets/img/about-bacteria.png';
+import { locales, url, useTranslations, type Lang } from '../../i18n';
+import { categoryOrder } from '../../data/products';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const a = t.about;
+const btnBlue = 'flex h-11 items-center justify-center rounded-pill bg-brand-blue px-6 text-base text-white transition hover:brightness-110';
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: t.nav.about,
+  url: new URL(url(lang, 'about'), Astro.site).href,
+  mainEntity: { '@type': 'Organization', name: 'Biolab', email: 'hello@biolab-microscopes.com', slogan: a.mission },
+};
+// Decorative "document" thumbnails: seal colour + short code per document
+const docMeta = [
+  { code: 'ISO 9001:2015', color: '#2a81b8' },
+  { code: 'CE', color: '#3a3a3a' },
+  { code: 'RoHS 3', color: '#008836' },
+  { code: '24 M', color: '#599e2e' },
+  { code: 'EU · 14', color: '#2a81b8' },
+  { code: 'CAL-01', color: '#95c11f' },
+];
+---
+
+<BaseLayout lang={lang} title={t.meta.aboutTitle} description={t.meta.aboutDescription}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Breadcrumbs lang={lang} items={[{ label: t.nav.home, href: url(lang) }, { label: t.nav.about }]} />
+
+  <!-- Hero -->
+  <section class="container-site relative mt-[42px] lg:mt-0 lg:h-[565px]" aria-labelledby="about-title">
+    <div class="relative z-10 flex flex-col lg:block lg:pt-[63px]">
+      <h1 id="about-title" class="text-hero-gradient max-w-[573px] font-display text-[36px] uppercase leading-[1.05] lg:-ml-[3px] lg:text-[32px] lg:leading-[1.19]">
+        {a.heroTitle1}{a.heroAccent}{a.heroTitle2}
+      </h1>
+      <p class="mt-6 max-w-[373px] text-base leading-[1.3] text-ink lg:absolute lg:left-[787px] lg:top-[63px] lg:mt-0 lg:text-xl">{a.heroLead}</p>
+      <a href={url(lang, 'catalog')} class="bg-brand-gradient mt-[52px] flex h-11 w-full items-center justify-center rounded-pill text-base text-white hover:brightness-110 lg:mt-[31px] lg:w-[275px]">{a.heroCta}</a>
+    </div>
+    <div class="relative -mx-2.5 mt-6 h-[480px] lg:absolute lg:inset-0 lg:mx-0 lg:mt-0 lg:h-auto" aria-hidden="true">
+      <Waves width={785} height={357.562} class="absolute -left-[180px] top-[60px] h-[357px] w-[785px] max-w-none lg:left-[685px] lg:top-[183px]" preserveAspectRatio="none" />
+      <Image src={heroImg} alt="" widths={[480, 972]} sizes="(min-width: 1024px) 486px, 480px" loading="eager" fetchpriority="high" class="absolute left-1/2 top-0 w-[480px] max-w-none -translate-x-1/2 lg:left-[442px] lg:top-[78px] lg:w-[486px] lg:translate-x-0" />
+      <Image src={bacteria} alt="" widths={[180, 360]} sizes="171px" class="absolute left-[18px] top-[165px] w-[150px] lg:left-[447px] lg:top-[234px] lg:w-[171px]" />
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="container-site mt-[64px] lg:mt-[32px]" aria-label={a.missionLabel}>
+    <p class="relative pl-6 font-display text-base uppercase leading-[1.2] text-black before:absolute before:inset-y-0 before:left-0 before:w-1.5 before:rounded-full before:bg-gradient-to-b before:from-deep-green before:to-lime lg:max-w-[726px] lg:text-2xl lg:leading-normal">
+      {a.mission}
+    </p>
+  </section>
+
+  <!-- Values -->
+  <section class="container-site mt-[60px] lg:mt-[63px]" aria-label={a.valuesLabel}>
+    <ol class="grid gap-[42px] md:grid-cols-3 md:gap-7">
+      {t.category.advantages.map((v, i) => (
+        <li class="max-w-[365px]">
+          <span class="font-display text-2xl font-bold text-brand-blue" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class="mt-[22px] text-base font-bold leading-[1.25] text-brand-blue lg:mt-[34px]">{v.title}</h2>
+          <p class="mt-[18px] text-base font-light leading-[1.25] text-black">{v.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- History -->
+  <section class="container-site mt-[90px] grid gap-9 lg:mt-[228px] lg:grid-cols-[397px_1fr] lg:gap-0" aria-labelledby="history-title">
+    <h2 id="history-title" class="h-section lg:pl-2">{a.historyTitle}</h2>
+    <div class="max-w-[469px]">
+      <p class="text-base font-bold text-brand-blue">{a.historyLead}</p>
+      <div class="mt-[18px] flex flex-col text-base font-light text-black">
+        {a.history.map((h) => <p>{h}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Choose your Biolab -->
+  <section class="container-site mt-[90px] lg:mt-[140px]" aria-labelledby="choose-title">
+    <div class="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-x-[21px] md:gap-y-[18px]">
+      <div class="col-span-2 mb-6 md:mb-0">
+        <h2 id="choose-title" class="h-section lg:-mt-[16px]">{t.home.chooseTitle}</h2>
+        <p class="mt-9 max-w-[588px] text-base leading-snug text-ink md:mt-[17px] md:text-xl md:leading-normal">{t.home.chooseText}</p>
+        <a href={url(lang, 'catalog')} class:list={[btnBlue, 'mt-6 hidden w-[177px] px-0 md:flex md:mt-[23px]']}>{t.home.heroCatalog}</a>
+      </div>
+      {categoryOrder.map((id) => <CategoryTile lang={lang} id={id} />)}
+    </div>
+    <a href={url(lang, 'catalog')} class:list={[btnBlue, 'mt-[39px] w-full md:hidden']}>{t.home.heroCatalog}</a>
+  </section>
+
+  <Clients lang={lang} class="mt-[90px] lg:mt-[156px]" />
+
+  <!-- Documents -->
+  <section id="documents" class="container-site mt-[90px] scroll-mt-6 lg:mt-[188px]" aria-labelledby="docs-title">
+    <h2 id="docs-title" class="h-section">{a.documentsTitle}</h2>
+    <p class="mt-9 max-w-[762px] text-base leading-[1.25] text-black lg:mt-[27px] lg:text-xl">{a.documentsText}</p>
+    <Carousel lang={lang} label={a.documentsTitle} class="mt-9 lg:mt-[46px]" trackClass="gap-5" arrowTop="119px">
+      {a.documents.map((d, i) => (
+        <figure class="relative flex h-[238px] w-[calc(50%-10px)] shrink-0 snap-start flex-col overflow-hidden rounded-md bg-[#f4f4f4] p-4 shadow-[inset_0_0_0_1px_#e2e2e2] sm:w-[176px]">
+          <span class="h-1.5 w-10 rounded-full" style={`background:${docMeta[i].color}`}></span>
+          <span class="mt-3 block h-1 w-[80%] rounded bg-[#dcdcdc]"></span>
+          <span class="mt-2 block h-1 w-[65%] rounded bg-[#dcdcdc]"></span>
+          <span class="mt-2 block h-1 w-[72%] rounded bg-[#dcdcdc]"></span>
+          <span class="mx-auto mt-auto grid size-[62px] place-items-center rounded-full border-2 text-center font-display text-[11px] font-bold leading-tight" style={`border-color:${docMeta[i].color};color:${docMeta[i].color}`} aria-hidden="true">{docMeta[i].code}</span>
+          <figcaption class="mt-3 text-center text-[13px] leading-tight text-ink">{d}</figcaption>
+        </figure>
+      ))}
+    </Carousel>
+  </section>
+
+  <Testimonials lang={lang} class="mt-[90px] lg:mt-[151px]" />
+
+  <ContactSection lang={lang} class="mt-[90px] lg:mt-[193px]" imageSizes="(min-width: 1024px) 611px, 100vw" imageClass="pointer-events-none relative mx-auto -mb-6 mt-4 w-[340px] max-w-full lg:absolute lg:left-[572px] lg:top-[-55px] lg:m-0 lg:w-[611px]" />
+
+  <WhereToBuy lang={lang} class="mt-[110px] lg:mt-[135px]" />
+</BaseLayout>

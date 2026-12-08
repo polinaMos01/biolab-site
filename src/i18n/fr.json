@@ -550,7 +550,9 @@
       "Conditions de garantie",
       "Réseau SAV",
       "Rapport d'étalonnage"
-    ]
+    ],
+    "missionLabel": "Notre mission",
+    "valuesLabel": "Nos valeurs"
   },
   "cart": {
     "title1": "Finalisez votre ",

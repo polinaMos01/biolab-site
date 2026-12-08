@@ -550,7 +550,9 @@
       "Warranty terms",
       "Service network",
       "Calibration report"
-    ]
+    ],
+    "missionLabel": "Our mission",
+    "valuesLabel": "Our values"
   },
   "cart": {
     "title1": "Complete your ",
