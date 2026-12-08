@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { locales, url, useTranslations, type Lang } from '../../i18n';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => (['privacy', 'terms'] as const).map((legal) => ({ params: { lang, legal } })));
+}
+const lang = Astro.params.lang as Lang;
+const kind = Astro.params.legal as 'privacy' | 'terms';
+const t = useTranslations(lang);
+const title = kind === 'privacy' ? t.meta.privacyTitle : t.meta.termsTitle;
+const label = kind === 'privacy' ? t.nav.privacy : t.nav.terms;
+---
+
+<BaseLayout lang={lang} title={title} description={t.legal[kind][0]}>
+  <Breadcrumbs lang={lang} items={[{ label: t.nav.home, href: url(lang) }, { label }]} />
+  <article class="container-site mt-[42px] lg:mt-[63px]" aria-labelledby="legal-title">
+    <h1 id="legal-title" class="text-hero-gradient w-fit font-display text-[36px] uppercase leading-[1.05] lg:text-[32px] lg:leading-[1.19]">{title}</h1>
+    <div class="mt-9 flex max-w-[766px] flex-col gap-5 text-base leading-[1.6] text-black lg:text-lg">
+      {t.legal[kind].map((p) => <p>{p}</p>)}
+      <p><a href={`mailto:${site.email}`} class="text-brand-blue underline">{site.email}</a></p>
+    </div>
+  </article>
+</BaseLayout>

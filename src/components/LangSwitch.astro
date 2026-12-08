@@ -3,7 +3,7 @@ import { locales, localeNames, switchLangPath, useTranslations, type Lang } from
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const path = Astro.url.pathname;
+const path = /^\/404/.test(Astro.url.pathname) ? '/en/' : Astro.url.pathname;
 ---
 
 <nav aria-label={t.nav.language}>

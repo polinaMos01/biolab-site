@@ -1,0 +1,54 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import NewsCard from '../../../components/NewsCard.astro';
+import { dictionaries, formatDate, locales, url, useTranslations, type Lang } from '../../../i18n';
+import { newsImages, type NewsSlug } from '../../../data/news';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => dictionaries[lang].news.map((n) => ({ params: { lang, slug: n.slug } })));
+}
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const item = t.news.find((n) => n.slug === Astro.params.slug)!;
+const image = newsImages[item.slug as NewsSlug];
+const others = t.news.filter((n) => n.slug !== item.slug).slice(0, 3);
+const img = await getImage({ src: image, width: 1200, format: 'jpeg' });
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: item.title,
+  description: item.excerpt,
+  datePublished: item.date,
+  image: new URL(img.src, Astro.site).href,
+  inLanguage: lang,
+  publisher: { '@type': 'Organization', name: 'Biolab' },
+};
+---
+
+<BaseLayout lang={lang} title={item.title} description={item.excerpt}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Breadcrumbs lang={lang} items={[{ label: t.nav.home, href: url(lang) }, { label: t.nav.news, href: url(lang, 'news') }, { label: item.title }]} />
+  <article class="container-site mt-[42px] lg:mt-[63px]" aria-labelledby="article-title">
+    <div class="mx-auto max-w-[766px]">
+      <time datetime={item.date} class="text-sm text-ink-muted">{formatDate(lang, item.date)}</time>
+      <h1 id="article-title" class="mt-3 font-display text-[28px] uppercase leading-[1.15] text-black lg:text-[32px]">{item.title}</h1>
+      <p class="mt-6 text-lg leading-[1.4] text-ink lg:text-xl">{item.excerpt}</p>
+    </div>
+    <Image src={image} alt="" widths={[400, 800, 1160, 1600]} sizes="(min-width: 1440px) 1160px, 100vw" loading="eager" fetchpriority="high" class="mt-9 aspect-[16/7] w-full rounded-[24px] object-cover" />
+    <div class="mx-auto mt-9 flex max-w-[766px] flex-col gap-5 text-base leading-[1.6] text-black lg:text-lg">
+      {item.body.map((p) => <p>{p}</p>)}
+    </div>
+  </article>
+
+  <section class="container-site mt-[90px] lg:mt-[140px]" aria-labelledby="more-news">
+    <div class="flex items-center justify-between gap-4">
+      <h2 id="more-news" class="h-section">{t.home.newsTitle}</h2>
+      <a href={url(lang, 'news')} class="hidden h-11 items-center rounded-pill bg-brand-blue px-6 text-base text-white hover:brightness-110 md:flex">{t.home.newsAll}</a>
+    </div>
+    <ul class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {others.map((n) => <li><NewsCard lang={lang} item={n} image={newsImages[n.slug as NewsSlug]} /></li>)}
+    </ul>
+  </section>
+</BaseLayout>
