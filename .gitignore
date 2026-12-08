@@ -23,5 +23,3 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# commercial font: committed only once a webfont licence is confirmed
-public/fonts/Magistral-*
