@@ -160,7 +160,7 @@ const h3 = 'font-display text-xl font-bold text-black';
   <!-- Details -->
   <div class="container-site mt-[60px] lg:mt-[86px] lg:grid lg:grid-cols-[274px_1fr] lg:gap-x-[21px]">
     <nav class="hidden lg:block" aria-label={p.name}>
-      <ul class="sticky top-6 flex flex-col gap-[21px]">
+      <ul class="sticky top-[calc(var(--header-h,0px)+24px)] flex flex-col gap-[21px]">
         {tabs.map((tab, i) => (
           <li>
             <a href={`#${tab.id}`} data-tab={tab.id} aria-current={i === 0 ? 'true' : undefined} class="flex h-[54px] items-center justify-center rounded-[28px] border border-[#d9d9d9] font-display text-base text-black transition hover:border-brand-blue aria-[current]:border-transparent aria-[current]:bg-brand-gradient aria-[current]:text-white">{tab.label}</a>
@@ -191,7 +191,7 @@ const h3 = 'font-display text-xl font-bold text-black';
         </div>
       </section>
 
-      <section id="specs" class="mt-[60px] scroll-mt-6 lg:mt-[80px]" aria-labelledby="specs-title">
+      <section id="specs" class="mt-[60px] lg:mt-[80px]" aria-labelledby="specs-title">
         <h2 id="specs-title" class={h3}>{t.product.specsTitle}</h2>
         <dl class="mt-[34px] rounded-[28px] bg-surface px-6 py-6 lg:mt-[54px]">
           {p.specs.map((s, i) => (
@@ -203,7 +203,7 @@ const h3 = 'font-display text-xl font-bold text-black';
         </dl>
       </section>
 
-      <section id="documents" class="mt-[60px] scroll-mt-6 lg:mt-[140px]" aria-labelledby="documents-title">
+      <section id="documents" class="mt-[60px] lg:mt-[140px]" aria-labelledby="documents-title">
         <h2 id="documents-title" class={h3}>{t.product.documentsTitle}</h2>
         <ul class="mt-[27px] flex flex-col gap-5">
           {docs.map((d) => (
@@ -215,7 +215,7 @@ const h3 = 'font-display text-xl font-bold text-black';
         </ul>
       </section>
 
-      <section id="video" class="mt-[60px] scroll-mt-6 lg:mt-[160px]" aria-labelledby="video-title">
+      <section id="video" class="mt-[60px] lg:mt-[160px]" aria-labelledby="video-title">
         <h2 id="video-title" class={h3}>{t.product.videoTitle}</h2>
         <figure class="mt-[37px]">
           <button type="button" class="group relative block aspect-[862/485] w-full overflow-hidden rounded-[24px] bg-black" data-video aria-describedby="video-note">
@@ -227,7 +227,7 @@ const h3 = 'font-display text-xl font-bold text-black';
         </figure>
       </section>
 
-      <section id="gallery" class="mt-[60px] scroll-mt-6 lg:mt-[110px]" aria-labelledby="gallery-title">
+      <section id="gallery" class="mt-[60px] lg:mt-[110px]" aria-labelledby="gallery-title">
         <h2 id="gallery-title" class={h3}>{t.product.galleryTitle}</h2>
         <ul class="mt-[40px] grid grid-cols-2 gap-5 md:grid-cols-3">
           {gallery.map((g, i) => (
@@ -256,7 +256,7 @@ const h3 = 'font-display text-xl font-bold text-black';
   </section>
 
   <!-- Reviews -->
-  <section id="reviews" class="container-site mt-[90px] scroll-mt-6 lg:mt-[151px]" aria-labelledby="reviews-title">
+  <section id="reviews" class="container-site mt-[90px] lg:mt-[151px]" aria-labelledby="reviews-title">
     <h2 id="reviews-title" class="h-section">{t.product.reviewsTitle}</h2>
     <Carousel lang={lang} label={t.product.reviewsTitle} class="mt-9 md:mt-[36px]" trackClass="gap-5">
       {p.reviews.map((r) => (

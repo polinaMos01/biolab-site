@@ -60,7 +60,7 @@ const partnerStyles = [
       </div>
 
       <!-- Summary -->
-      <aside class="self-start rounded-[27px] bg-[linear-gradient(115.6deg,#008836_3.2%,#599e2e_51.6%,#95c11f_100%)] px-3 py-6 text-white lg:sticky lg:top-6 lg:px-[9px] lg:pb-5 lg:pt-[33px]" aria-labelledby="summary-title">
+      <aside class="self-start rounded-[27px] bg-[linear-gradient(115.6deg,#008836_3.2%,#599e2e_51.6%,#95c11f_100%)] px-3 py-6 text-white lg:sticky lg:top-[calc(var(--header-h,0px)+24px)] lg:px-[9px] lg:pb-5 lg:pt-[33px]" aria-labelledby="summary-title">
         <h2 id="summary-title" class="font-display text-xl uppercase">{c.summary}</h2>
         <dl class="mt-2.5 flex flex-col gap-2.5 text-sm font-light">
           <div><dt class="sr-only">{fmt(c.items, { count: '' })}</dt><dd data-sum-items>{fmt(c.items, { count: 0 })}</dd></div>

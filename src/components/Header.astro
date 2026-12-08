@@ -41,9 +41,9 @@ const searchData = JSON.stringify({
 });
 ---
 
-<header class="relative z-40 bg-white">
+<header class="sticky top-0 z-40 bg-white transition-shadow duration-300 data-[scrolled]:shadow-[0_6px_24px_rgba(17,40,60,0.08)]" data-site-header>
   <!-- Desktop -->
-  <div class="container-site hidden lg:flex flex-col gap-3 pt-[17px]">
+  <div class="container-site hidden lg:flex flex-col gap-3 pt-[17px] pb-3">
     <div class="flex items-start justify-between text-base">
       <nav aria-label={t.nav.mainNav}>
         <ul class="flex items-center gap-[50px] text-ink">
@@ -138,3 +138,17 @@ const searchData = JSON.stringify({
   </div>
   <script type="application/json" id="search-data" set:html={searchData}></script>
 </header>
+
+<script>
+  // Sticky header: expose its height for offsets (sticky sidebars, anchor jumps) and add a shadow once scrolled
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) {
+    const root = document.documentElement;
+    const setH = () => root.style.setProperty('--header-h', `${header.offsetHeight}px`);
+    setH();
+    new ResizeObserver(setH).observe(header);
+    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

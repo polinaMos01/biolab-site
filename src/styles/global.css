@@ -39,7 +39,7 @@
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h, 0px) + 24px); }
   body {
     @apply bg-white text-ink font-sans antialiased;
   }
@@ -86,3 +86,19 @@
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- Floating decorative micro-organisms (home) ---------- */
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  33% { transform: translate3d(6px, -14px, 0) rotate(4deg); }
+  66% { transform: translate3d(-5px, -6px, 0) rotate(-3deg); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-8px, 12px, 0) rotate(-8deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .float-a { animation: drift-a 9s ease-in-out infinite; will-change: transform; }
+  .float-b { animation: drift-b 11s ease-in-out -3s infinite; will-change: transform; }
+  .float-c { animation: drift-a 13s ease-in-out -6s infinite reverse; will-change: transform; }
+}

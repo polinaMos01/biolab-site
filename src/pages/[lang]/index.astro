@@ -51,8 +51,8 @@ const ld = {
   <section class="container-site relative" aria-labelledby="hero-title">
     <div class="relative h-[338px] lg:h-[732px]">
       <Waves aria-hidden="true" class="pointer-events-none absolute left-[-164px] top-[139px] h-[159px] w-[312px] lg:left-[-359px] lg:top-[236px] lg:h-[454px] lg:w-[890px]" preserveAspectRatio="none" />
-      <Image src={heroCell} alt="" widths={[220, 540]} sizes="(min-width: 1024px) 268px, 101px" loading="eager" fetchpriority="high" class="absolute left-[58px] top-[91px] w-[101px] lg:left-[234px] lg:top-[154px] lg:w-[268px]" />
-      <Image src={heroVirus} alt="" widths={[200, 500]} sizes="(min-width: 1024px) 242px, 91px" loading="eager" class="absolute left-[12px] top-[231px] w-[91px] lg:left-[-152px] lg:top-[487px] lg:w-[242px]" />
+      <Image src={heroCell} alt="" widths={[220, 540]} sizes="(min-width: 1024px) 268px, 101px" loading="eager" fetchpriority="high" class="float-a absolute left-[58px] top-[91px] w-[101px] lg:left-[234px] lg:top-[154px] lg:w-[268px]" />
+      <Image src={heroVirus} alt="" widths={[200, 500]} sizes="(min-width: 1024px) 242px, 91px" loading="eager" class="float-b absolute left-[12px] top-[231px] w-[91px] lg:left-[-152px] lg:top-[487px] lg:w-[242px]" />
       <h1 id="hero-title" class="font-display uppercase leading-none">
         <span class="text-hero-gradient absolute left-[-1px] top-[16px] block whitespace-nowrap text-[48px] lg:left-[102px] lg:top-[22px] lg:text-[96px] lg:leading-normal">{t.home.heroTitle1}</span>
         <span class="absolute right-0 top-[74px] block whitespace-nowrap text-[48px] text-ink lg:left-[590px] lg:right-auto lg:top-[138px] lg:text-[96px] lg:leading-normal">{t.home.heroTitle2}</span>
@@ -107,7 +107,7 @@ const ld = {
         <button type="button" data-open="quiz-modal" class:list={[btnBlue, 'w-full lg:w-[245px]']}>{t.home.quizStart}</button>
       </div>
       <div class="relative -mx-[13px] mt-6 h-[300px] lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:mt-0 lg:h-auto lg:w-[558px]" aria-hidden="true">
-        <Image src={quizBacteria} alt="" widths={[300, 750]} sizes="(min-width: 1024px) 373px, 170px" class="absolute left-[95px] top-0 w-[170px] lg:left-[52px] lg:top-[68px] lg:w-[373px]" />
+        <Image src={quizBacteria} alt="" widths={[300, 750]} sizes="(min-width: 1024px) 373px, 170px" class="float-c absolute left-[95px] top-0 w-[170px] lg:left-[52px] lg:top-[68px] lg:w-[373px]" />
         <div class="absolute left-[18px] top-[10px] h-[290px] w-[305px] overflow-hidden rounded-[48px] lg:left-0 lg:top-[-83px] lg:h-[505px] lg:w-[530px] lg:rounded-[84px]">
           <Image src={quizMicroscope} alt="" widths={[400, 700, 1200]} sizes="(min-width: 1024px) 602px, 346px" class="absolute left-[-9.06%] top-[-8.91%] h-[119.21%] w-[113.58%] max-w-none object-cover" />
         </div>
